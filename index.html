@@ -1,889 +1,1035 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tigrão Lanchonete | Mercado Municipal de São Paulo</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            tigrao: {
-              slate: '#1c1a19',
-              chalk: '#262321',
-              card: '#2f2b28',
-              orange: '#ea651e',
-              amber: '#f59e0b',
-              gold: '#fbbf24',
-              terracotta: '#b85435',
-              cream: '#f7f3eb',
-              muted: '#b5ada3'
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tigrão Lanchonete | Mercado Municipal de São Paulo (Mercadão)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka (Títulos divertidos/placa) e Inter (Leitura nítida) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slateDark: '#1c1c1c',
+                        slateBoard: '#242424',
+                        terracotta: '#8c3b2b',
+                        terracottaDark: '#692a1e',
+                        tigerOrange: '#f37021',
+                        tigerGold: '#f5b027',
+                        creamText: '#f8f5f0',
+                        creamMuted: '#d6cfc4',
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
             }
-          },
-          fontFamily: {
-            display: ['"Alfa Slab One"', 'cursive'],
-            heading: ['"Oswald"', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          }
         }
-      }
-    }
-  </script>
-  <style>
-    body {
-      background-color: #1c1a19;
-      color: #f7f3eb;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
-        radial-gradient(rgba(234, 101, 30, 0.04) 1px, transparent 0);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-    }
+    </script>
 
-    /* Listras de Tigre para divisórias e detalhes */
-    .tiger-stripe-bar {
-      height: 10px;
-      background: repeating-linear-gradient(
-        -55deg,
-        #ea651e,
-        #ea651e 14px,
-        #1c1a19 14px,
-        #1c1a19 24px,
-        #f59e0b 24px,
-        #f59e0b 32px,
-        #1c1a19 32px,
-        #1c1a19 42px
-      );
-    }
+    <style>
+        /* Textura de lousa e padrão sutil de listras de tigre inspirados no cardápio original */
+        body {
+            background-color: #1c1c1c;
+            color: #f8f5f0;
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+                radial-gradient(rgba(243, 112, 33, 0.03) 1px, transparent 0);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
 
-    /* Efeito de textura de lousa */
-    .chalkboard-panel {
-      background: linear-gradient(145deg, #282523 0%, #1e1c1a 100%);
-      box-shadow: inset 0 0 40px rgba(0,0,0,0.45), 0 10px 30px rgba(0,0,0,0.35);
-      border: 1px solid rgba(245, 158, 11, 0.22);
-    }
+        /* Borda decorativa estilo listras de tigre do menu físico */
+        .tiger-stripe-bar {
+            background: repeating-linear-gradient(
+                -55deg,
+                #1c1c1c,
+                #1c1c1c 14px,
+                #f37021 14px,
+                #f37021 24px,
+                #8c3b2b 24px,
+                #8c3b2b 34px
+            );
+        }
 
-    /* Logo estilizada inspirada na fachada e cardápio */
-    .tigrao-wordmark {
-      font-family: 'Alfa Slab One', cursive;
-      letter-spacing: 0.03em;
-      color: #ea651e;
-      -webkit-text-stroke: 2px #1c1a19;
-      text-shadow:
-        0 3px 0 #1c1a19,
-        0 6px 14px rgba(0,0,0,0.6);
-    }
+        /* Efeito de quadro negro/lousa nas seções do cardápio */
+        .chalkboard-card {
+            background: linear-gradient(145deg, #272727 0%, #1f1f1f 100%);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
 
-    .tigrao-wordmark-badge {
-      background: #f7f3eb;
-      padding: 6px 18px 8px;
-      border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.5), inset 0 -3px 0 #d6cfc2;
-      border: 3px solid #1c1a19;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
+        /* Estilo de placa retrô para o logotipo */
+        .logo-stroke {
+            text-shadow: 
+                -2px -2px 0 #1c1c1c,  
+                 2px -2px 0 #1c1c1c,
+                -2px  2px 0 #1c1c1c,
+                 2px  2px 0 #1c1c1c,
+                 0px  4px 0 #1c1c1c;
+        }
 
-    /* Esconder barra de rolagem nas abas mobile */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+        /* Barra de rolagem discreta para categorias */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.08); opacity: 1; }
+        }
+        .pulse-marker {
+            animation: pulseGlow 2s infinite ease-in-out;
+            transform-origin: center;
+        }
+    </style>
 </head>
-<body class="font-sans antialiased selection:bg-tigrao-orange selection:text-white">
+<body class="font-sans antialiased selection:bg-tigerOrange selection:text-white">
 
-  <!-- Faixa Superior Estilo Tigre -->
-  <div class="tiger-stripe-bar w-full"></div>
+    <!-- Faixa superior listrada de tigre -->
+    <div class="h-2.5 w-full tiger-stripe-bar"></div>
 
-  <!-- Navbar -->
-  <header class="sticky top-0 z-40 bg-tigrao-slate/95 backdrop-blur-md border-b border-amber-500/20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-      <!-- Marca -->
-      <a href="#inicio" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-tigrao-orange to-amber-500 flex items-center justify-center border-2 border-tigrao-cream shadow-md group-hover:scale-105 transition-transform">
-          <span class="font-display text-tigrao-slate text-xl leading-none">T</span>
-        </div>
-        <div>
-          <span class="font-display text-xl sm:text-2xl text-tigrao-orange tracking-wide block leading-none">TIGRÃO</span>
-          <span class="font-heading text-[11px] uppercase tracking-[0.22em] text-tigrao-cream/80 block mt-0.5">Lanchonete • Mercadão SP</span>
-        </div>
-      </a>
+    <!-- Cabeçalho Fixo -->
+    <header class="sticky top-0 z-40 bg-slateDark/95 backdrop-blur-md border-b border-terracotta/50 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logotipo Estilizado Tigrão Lanchonete -->
+                <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="relative flex flex-col items-center">
+                        <div class="bg-tigerGold border-2 border-slateDark rounded-xl px-3 py-1 transform -rotate-2 group-hover:rotate-0 transition-transform shadow-md">
+                            <span class="font-display text-2xl sm:text-3xl font-bold tracking-wider text-tigerOrange logo-stroke">
+                                TIGRÃO
+                            </span>
+                        </div>
+                        <span class="bg-slateDark text-creamText text-[10px] sm:text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border border-tigerOrange -mt-1.5 z-10 shadow">
+                            Lanchonete
+                        </span>
+                    </div>
+                </a>
 
-      <!-- Links de Navegação -->
-      <nav class="hidden md:flex items-center gap-8 font-heading uppercase tracking-wider text-sm">
-        <a href="#inicio" class="text-tigrao-cream/80 hover:text-tigrao-amber transition-colors">Início</a>
-        <a href="#cardapio" class="text-tigrao-cream/80 hover:text-tigrao-amber transition-colors">Cardápio Completo</a>
-        <a href="#localizacao" class="text-tigrao-amber font-semibold flex items-center gap-1.5 hover:text-tigrao-orange transition-colors">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-          Localização (Entradas 11 × 9 e 8)
-        </a>
-      </nav>
+                <!-- Navegação Desktop -->
+                <nav class="hidden md:flex items-center space-x-2 lg:space-x-4">
+                    <a href="#inicio" class="px-3 py-2 rounded-xl text-sm font-semibold text-creamText hover:text-tigerGold hover:bg-slateBoard transition-colors">Início</a>
+                    <a href="#destaques" class="px-3 py-2 rounded-xl text-sm font-semibold text-creamText hover:text-tigerGold hover:bg-slateBoard transition-colors">Destaques</a>
+                    <a href="#cardapio" class="px-3 py-2 rounded-xl text-sm font-semibold text-creamText hover:text-tigerGold hover:bg-slateBoard transition-colors">Cardápio Completo</a>
+                    <a href="#localizacao" class="px-3 py-2 rounded-xl text-sm font-semibold text-tigerGold bg-terracotta/30 border border-terracotta hover:bg-terracotta/50 transition-colors flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-tigerOrange" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Localização (Mercadão)
+                    </a>
+                </nav>
 
-      <!-- Botão Comanda / Localização Mobile -->
-      <div class="flex items-center gap-2.5">
-        <a href="#localizacao" class="md:hidden px-3 py-2 rounded-lg bg-tigrao-card border border-amber-500/30 text-tigrao-amber font-heading text-xs uppercase tracking-wider flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
-          Onde Fica
-        </a>
-        <button onclick="toggleComanda()" class="relative px-3.5 py-2 rounded-xl bg-tigrao-orange hover:bg-orange-500 text-white font-heading uppercase tracking-wider text-xs sm:text-sm transition-all shadow-lg shadow-orange-950/40 flex items-center gap-2 cursor-pointer">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-          <span class="hidden sm:inline">Minha Comanda</span>
-          <span id="comanda-count" class="bg-tigrao-slate text-tigrao-gold font-bold text-xs px-2 py-0.5 rounded-full">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+                <!-- Botão Minha Comanda (Carrinho) + Menu Mobile -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleCartModal()" class="relative flex items-center gap-2 bg-tigerOrange hover:bg-orange-500 text-white font-bold px-3.5 py-2.5 rounded-xl shadow-lg shadow-tigerOrange/20 transition-all active:scale-95">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                        </svg>
+                        <span class="hidden sm:inline text-sm">Minha Comanda</span>
+                        <span id="cart-badge" class="bg-slateDark text-tigerGold text-xs font-extrabold px-2 py-0.5 rounded-full border border-tigerGold">0</span>
+                    </button>
 
-  <!-- Hero Section -->
-  <section id="inicio" class="relative overflow-hidden border-b border-amber-500/15">
-    <!-- Brilho terracota de fundo -->
-    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[780px] h-[380px] bg-gradient-to-b from-tigrao-terracotta/30 via-tigrao-orange/10 to-transparent blur-3xl pointer-events-none"></div>
-
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10">
-      <div class="grid lg:grid-cols-12 gap-10 items-center">
-        <!-- Coluna Principal -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tigrao-terracotta/25 border border-tigrao-terracotta/50 text-amber-200 text-xs font-heading uppercase tracking-widest mb-6">
-            <span class="w-2 h-2 rounded-full bg-tigrao-orange animate-pulse"></span>
-            Tradição no Mercado Municipal de São Paulo
-          </div>
-
-          <!-- Logotipo inspirado na placa oficial -->
-          <div class="mb-6 flex justify-center lg:justify-start">
-            <div class="tigrao-wordmark-badge transform -rotate-1 hover:rotate-0 transition-transform">
-              <span class="tigrao-wordmark text-4xl sm:text-6xl leading-none">TIGRÃO</span>
-              <span class="mt-1 px-4 py-0.5 rounded-full bg-tigrao-slate text-tigrao-cream font-heading text-xs sm:text-sm uppercase tracking-[0.25em] border border-tigrao-orange">
-                Lanchonete
-              </span>
+                    <!-- Botão Mobile Menu -->
+                    <button onclick="toggleMobileMenu()" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-xl bg-slateBoard border border-terracotta/50 text-creamText hover:text-tigerGold">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
-          </div>
-
-          <h1 class="font-heading text-2xl sm:text-4xl font-bold uppercase tracking-wide text-tigrao-cream leading-tight mb-4">
-            "Vende mais porque é crocante e sequinho? <span class="text-tigrao-amber">Ou é crocante e sequinho porque vende mais?</span>"
-          </h1>
-          <p class="text-tigrao-muted text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
-            Pastéis dourados na hora, sanduíches generosos com <strong class="text-tigrao-cream">Mortadela Bologna Ceratti</strong>, porções no rechaud, caldo de cana gelado e sucos naturais bem no coração do Mercadão.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
-            <a href="#cardapio" class="px-7 py-3.5 rounded-xl bg-tigrao-orange hover:bg-orange-500 text-white font-heading uppercase tracking-wider text-base shadow-lg shadow-orange-950/50 transition-all flex items-center gap-2">
-              Ver Cardápio Completo
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-            </a>
-            <a href="#localizacao" class="px-6 py-3.5 rounded-xl bg-tigrao-chalk hover:bg-tigrao-card border border-amber-500/40 text-tigrao-gold font-heading uppercase tracking-wider text-base transition-all flex items-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-              Cruzamento Entradas 11 × 9
-            </a>
-          </div>
         </div>
 
-        <!-- Coluna Destaques / Selos da Casa -->
-        <div class="lg:col-span-5">
-          <div class="chalkboard-panel rounded-2xl p-6 sm:p-7 relative">
-            <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
-              <div>
-                <span class="text-xs font-heading uppercase tracking-widest text-tigrao-amber">Clássicos da Casa</span>
-                <h2 class="font-heading text-xl uppercase text-white">Pedida Obrigatória</h2>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-tigrao-cream text-tigrao-slate font-heading text-xs font-bold uppercase tracking-wider border border-tigrao-orange">
-                Nossa Mortadela é Ceratti
-              </span>
-            </div>
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slateBoard border-b border-terracotta px-4 pt-2 pb-4 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-creamText hover:bg-slateDark">Início</a>
+            <a href="#destaques" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-creamText hover:bg-slateDark">Destaques da Casa</a>
+            <a href="#cardapio" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-semibold text-creamText hover:bg-slateDark">Cardápio Completo</a>
+            <a href="#localizacao" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-base font-bold text-tigerGold bg-terracotta/30 border border-terracotta">📍 Localização (Entradas 11 × 9 e 8)</a>
+        </div>
+    </header>
 
-            <div class="space-y-4">
-              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-b from-terracottaDark/70 via-slateDark to-slateDark border-b border-terracotta/40">
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#f5b027 1.5px, transparent 1.5px); background-size: 32px 32px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Coluna Texto Principal -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <span class="inline-flex items-center gap-1.5 bg-slateBoard/90 border border-tigerGold/50 text-tigerGold text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+                            🏛️ No Coração do Mercadão de SP
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-creamText text-slateDark text-xs font-extrabold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow">
+                            <span class="w-2 h-2 rounded-full bg-green-600"></span>
+                            Nossa Mortadela é Ceratti
+                        </span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-creamText">
+                        O Sabor Clássico do <span class="text-tigerOrange">Mercadão</span> com a Marca do <span class="text-tigerGold">Tigrão!</span>
+                    </h1>
+
+                    <div class="bg-slateBoard/90 border-l-4 border-tigerOrange rounded-r-2xl p-5 shadow-xl max-w-2xl mx-auto lg:mx-0">
+                        <p class="text-lg sm:text-xl font-bold text-creamText italic leading-snug">
+                            “Vende mais porque é crocante e sequinho? Ou é crocante e sequinho porque vende mais?”
+                        </p>
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-display text-xl sm:text-2xl text-tigerGold tracking-wide uppercase">DESCUBRA!</span>
+                            <span class="text-xs text-creamMuted italic">Does it sell more because it's crunchy and fresh? Find out!</span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#cardapio" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-tigerOrange hover:bg-orange-500 text-white font-extrabold text-base px-7 py-4 rounded-2xl shadow-lg shadow-tigerOrange/30 transition-all transform hover:-translate-y-0.5">
+                            <span>Explorar Cardápio</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#localizacao" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-slateBoard hover:bg-terracotta/40 text-creamText border-2 border-tigerGold/70 font-bold text-base px-6 py-3.5 rounded-2xl transition-all">
+                            <svg class="w-5 h-5 text-tigerGold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            <span>Entradas 11 × 9 e 8</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Coluna Ilustração / Cartão Identidade Visual -->
+                <div class="lg:col-span-5">
+                    <div class="relative bg-gradient-to-br from-terracotta to-slateBoard p-1 rounded-3xl shadow-2xl">
+                        <div class="bg-slateBoard rounded-[22px] p-6 sm:p-8 border border-tigerGold/20 text-center space-y-5">
+                            <div class="mx-auto w-32 h-32 rounded-full bg-terracotta/30 border-2 border-tigerGold/40 flex items-center justify-center shadow-inner relative">
+                                <svg class="w-24 h-24 drop-shadow-lg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="18" y="34" width="84" height="52" rx="6" transform="rotate(-8 60 60)" fill="#f5b027" stroke="#d97706" stroke-width="3"/>
+                                    <path d="M22 40 L94 30 M24 80 L98 70" stroke="#b45309" stroke-width="2" stroke-dasharray="4 3"/>
+                                    <circle cx="42" cy="52" r="3.5" fill="#fcd34d"/>
+                                    <circle cx="65" cy="48" r="4" fill="#fcd34d"/>
+                                    <circle cx="78" cy="62" r="3" fill="#fcd34d"/>
+                                    <circle cx="50" cy="66" r="2.5" fill="#fcd34d"/>
+                                    <rect x="34" y="48" width="52" height="22" rx="4" transform="rotate(-8 60 60)" fill="#f37021" stroke="#1c1c1c" stroke-width="2"/>
+                                    <text x="60" y="63" text-anchor="middle" fill="#f8f5f0" font-family="Fredoka, sans-serif" font-weight="bold" font-size="12" transform="rotate(-8 60 60)">TIGRÃO</text>
+                                </svg>
+                                <span class="absolute -bottom-2 bg-tigerOrange text-white text-[11px] font-extrabold px-3 py-0.5 rounded-full shadow">
+                                    100% CROCANTE
+                                </span>
+                            </div>
+
+                            <div>
+                                <h2 class="font-display text-2xl text-tigerGold">Tradição & Fartura</h2>
+                                <p class="text-sm text-creamMuted mt-1">
+                                    Pastéis gigantes fritos na hora, o legítimo sanduíche de Mortadela Ceratti, sucos naturais de 400ml e caldo de cana geladinho.
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/10 text-center">
+                                <div class="p-2 rounded-xl bg-slateDark/60">
+                                    <span class="block text-tigerOrange font-display text-lg">16</span>
+                                    <span class="text-[11px] text-creamMuted">Sabores de Pastel</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slateDark/60">
+                                    <span class="block text-tigerGold font-display text-lg">300g</span>
+                                    <span class="text-[11px] text-creamMuted">Mortadela Ceratti</span>
+                                </div>
+                                <div class="p-2 rounded-xl bg-slateDark/60">
+                                    <span class="block text-tigerOrange font-display text-lg">11 × 9</span>
+                                    <span class="text-[11px] text-creamMuted">Entradas Mercadão</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTAQUES DA CASA -->
+    <section id="destaques" class="py-14 bg-slateDark border-b border-terracotta/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
                 <div>
-                  <span class="text-[11px] font-heading uppercase tracking-wider text-tigrao-orange">Pastel Mais Pedido</span>
-                  <h3 class="font-heading text-lg text-tigrao-cream uppercase">Pastel de Bacalhau</h3>
-                  <p class="text-xs text-tigrao-muted">Com queijo ou catupiry • Crocante e sequinho</p>
+                    <span class="text-tigerOrange font-bold text-xs uppercase tracking-widest">Os Campeões de Venda</span>
+                    <h2 class="font-display text-3xl sm:text-4xl text-creamText mt-1">Clássicos Imperdíveis do Tigrão</h2>
                 </div>
-                <span class="font-heading text-lg font-bold text-tigrao-gold whitespace-nowrap">R$ 50,00</span>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-[11px] font-heading uppercase tracking-wider text-tigrao-orange">Especialidade da Casa</span>
-                  <h3 class="font-heading text-lg text-tigrao-cream uppercase">Sanduíche Tigrão</h3>
-                  <p class="text-xs text-tigrao-muted">Mortadela Bologna Ceratti na chapa, tomate seco, mussarela e alface</p>
-                </div>
-                <span class="font-heading text-lg font-bold text-tigrao-gold whitespace-nowrap">R$ 60,00</span>
-              </div>
-
-              <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between gap-3">
-                <div>
-                  <span class="text-[11px] font-heading uppercase tracking-wider text-tigrao-orange">Para Compartilhar</span>
-                  <h3 class="font-heading text-lg text-tigrao-cream uppercase">Picanha no Rechaud</h3>
-                  <p class="text-xs text-tigrao-muted">Em tiras na chapa com cebola, alho torrado, fritas, pão, farofa e vinagrete</p>
-                </div>
-                <span class="font-heading text-lg font-bold text-tigrao-gold whitespace-nowrap">R$ 130,00</span>
-              </div>
+                <p class="text-sm text-creamMuted max-w-md">
+                    Toque em <strong class="text-tigerGold">+ Comanda</strong> para montar seu pedido e calcular o valor antes mesmo de chegar ao balcão.
+                </p>
             </div>
 
-            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-tigrao-muted">
-              <span>📍 Mercado Municipal Paulistano</span>
-              <span class="text-tigrao-amber font-semibold">Entradas 11 × 9 (próx. à 8)</span>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="chalkboard-card rounded-2xl p-5 border border-tigerOrange/40 flex flex-col justify-between hover:border-tigerGold transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-tigerOrange/20 text-tigerOrange text-xs font-bold px-2.5 py-1 rounded-lg">★ Mais Pedido</span>
+                            <span class="font-display text-xl text-tigerGold">R$ 50,00</span>
+                        </div>
+                        <h3 class="font-display text-xl text-creamText">Pastel de Bacalhau</h3>
+                        <p class="text-xs text-creamMuted mt-1">Com queijo ou catupiry. Massa super crocante e sequinha, recheio generoso.</p>
+                        <p class="text-[11px] text-tigerGold/80 italic mt-1">Codfish fried pastry (with cheese or catupiry)</p>
+                    </div>
+                    <button onclick="addToCart('Pastel de Bacalhau', 50.00, 'Pastéis')" class="mt-5 w-full py-2.5 px-4 bg-terracotta hover:bg-tigerOrange text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <span>+ Adicionar à Comanda</span>
+                    </button>
+                </div>
+
+                <div class="chalkboard-card rounded-2xl p-5 border border-tigerOrange/40 flex flex-col justify-between hover:border-tigerGold transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-creamText text-slateDark text-xs font-extrabold px-2.5 py-1 rounded-lg">Mortadela Ceratti</span>
+                            <span class="font-display text-xl text-tigerGold">R$ 60,00</span>
+                        </div>
+                        <h3 class="font-display text-xl text-creamText">Sanduíche Tigrão</h3>
+                        <p class="text-xs text-creamMuted mt-1">Mortadela Bologna Ceratti na chapa, tomate seco, queijo mussarela e alface.</p>
+                        <p class="text-[11px] text-tigerGold/80 italic mt-1">Ceratti bologna mortadella sandwich, griddled</p>
+                    </div>
+                    <button onclick="addToCart('Sanduíche Tigrão', 60.00, 'Sanduíches')" class="mt-5 w-full py-2.5 px-4 bg-terracotta hover:bg-tigerOrange text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <span>+ Adicionar à Comanda</span>
+                    </button>
+                </div>
+
+                <div class="chalkboard-card rounded-2xl p-5 border border-tigerOrange/40 flex flex-col justify-between hover:border-tigerGold transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-tigerGold/20 text-tigerGold text-xs font-bold px-2.5 py-1 rounded-lg">Gourmet Ceratti</span>
+                            <span class="font-display text-xl text-tigerGold">R$ 65,00</span>
+                        </div>
+                        <h3 class="font-display text-xl text-creamText">Sanduíche Da Casa</h3>
+                        <p class="text-xs text-creamMuted mt-1">Mortadela Italiana Gourmet Geovanni Ceratti, mussarela de búfala, tomate seco, rúcula e cebola roxa caramelizada.</p>
+                        <p class="text-[11px] text-tigerGold/80 italic mt-1">Gourmet Italian mortadella & buffalo mozzarella</p>
+                    </div>
+                    <button onclick="addToCart('Sanduíche Da Casa', 65.00, 'Sanduíches')" class="mt-5 w-full py-2.5 px-4 bg-terracotta hover:bg-tigerOrange text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <span>+ Adicionar à Comanda</span>
+                    </button>
+                </div>
+
+                <div class="chalkboard-card rounded-2xl p-5 border border-tigerOrange/40 flex flex-col justify-between hover:border-tigerGold transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="bg-emerald-500/20 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg">Refrescante 400ml</span>
+                            <span class="font-display text-xl text-tigerGold">R$ 22,00</span>
+                        </div>
+                        <h3 class="font-display text-xl text-creamText">Suco Mercadão</h3>
+                        <p class="text-xs text-creamMuted mt-1">Suco de laranja natural batido na hora com frutas vermelhas selecionadas.</p>
+                        <p class="text-[11px] text-tigerGold/80 italic mt-1">Orange juice blended with red berries (400ml)</p>
+                    </div>
+                    <button onclick="addToCart('Suco Mercadão 400ml', 22.00, 'Sucos')" class="mt-5 w-full py-2.5 px-4 bg-terracotta hover:bg-tigerOrange text-white font-bold text-sm rounded-xl transition-colors flex items-center justify-center gap-1.5">
+                        <span>+ Adicionar à Comanda</span>
+                    </button>
+                </div>
             </div>
-          </div>
         </div>
-      </div>
+    </section>
+
+    <!-- CARDÁPIO COMPLETO INTERATIVO -->
+    <section id="cardapio" class="py-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="inline-block bg-terracotta/40 border border-terracotta text-tigerGold text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                    Menu Oficial • Bilíngue (PT / EN)
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl text-creamText">Cardápio Completo</h2>
+                <p class="text-creamMuted text-sm sm:text-base mt-2">
+                    Navegue pelas categorias abaixo ou busque seu sabor favorito. Todos os preços atualizados conforme nossa tabela no balcão.
+                </p>
+            </div>
+
+            <!-- Barra de Busca + Filtro de Categorias -->
+            <div class="bg-slateBoard/95 backdrop-blur-md p-4 rounded-2xl border border-terracotta/50 shadow-xl mb-8 sticky top-20 z-30">
+                <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+                    
+                    <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar w-full md:w-auto pb-1 md:pb-0">
+                        <button onclick="filterCategory('todos')" data-cat="todos" class="cat-btn active shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-tigerOrange text-white transition-all">
+                            Todos
+                        </button>
+                        <button onclick="filterCategory('pasteis')" data-cat="pasteis" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            🥟 Pastéis
+                        </button>
+                        <button onclick="filterCategory('sanduiches')" data-cat="sanduiches" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            🥖 Sanduíches
+                        </button>
+                        <button onclick="filterCategory('porcoes')" data-cat="porcoes" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            🍟 Porções & Saladas
+                        </button>
+                        <button onclick="filterCategory('matinais')" data-cat="matinais" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            ☕ Matinais (até 12h)
+                        </button>
+                        <button onclick="filterCategory('sucos')" data-cat="sucos" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            🧃 Sucos & Caldo de Cana
+                        </button>
+                        <button onclick="filterCategory('bebidas')" data-cat="bebidas" class="cat-btn shrink-0 px-4 py-2 rounded-xl text-sm font-bold bg-slateDark text-creamMuted hover:text-white border border-white/10 transition-all">
+                            🍺 Chás, Bebidas & Cervejas
+                        </button>
+                    </div>
+
+                    <div class="relative w-full md:w-72 shrink-0">
+                        <input type="text" id="menu-search" onkeyup="searchMenu()" placeholder="Buscar pastel, lanche, suco..." class="w-full bg-slateDark text-creamText placeholder-creamMuted/60 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-terracotta/60 focus:outline-none focus:border-tigerOrange">
+                        <svg class="w-4 h-4 text-tigerOrange absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <div id="menu-container" class="space-y-12"></div>
+
+            <div id="no-results" class="hidden text-center py-12 chalkboard-card rounded-2xl border border-terracotta/40">
+                <p class="font-display text-2xl text-tigerGold">Nenhum item encontrado</p>
+                <p class="text-sm text-creamMuted mt-1">Tente buscar por outro termo ou limpe o filtro de pesquisa.</p>
+                <button onclick="resetFilters()" class="mt-4 px-5 py-2 bg-tigerOrange text-white font-bold rounded-xl text-sm">Ver Todo o Cardápio</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ABA / SEÇÃO ESPECIAL DE LOCALIZAÇÃO NO MERCADÃO (ATUALIZADA) -->
+    <section id="localizacao" class="py-16 bg-gradient-to-b from-slateDark via-terracottaDark/30 to-slateDark border-t border-terracotta/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 bg-tigerOrange/20 border border-tigerOrange text-tigerOrange text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                    📍 Onde Estamos no Mercadão
+                </span>
+                <h2 class="font-display text-3xl sm:text-5xl text-creamText">
+                    Cruzamento da <span class="text-tigerGold">Entrada 11</span> com a <span class="text-tigerOrange">Entrada 9</span> <span class="text-creamMuted text-2xl sm:text-4xl">(e 11 × 8)</span>
+                </h2>
+                <p class="text-creamMuted text-sm sm:text-base mt-3">
+                    Estamos no cruzamento das <strong class="text-creamText">Entradas 11 e 9</strong>, ao lado do cruzamento da <strong class="text-tigerGold">Entrada 11 com a Entrada 8</strong>, no <strong class="text-creamText">Mercado Municipal de São Paulo</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Mapa Esquemático Interativo Interno do Mercadão (SVG) -->
+                <div class="lg:col-span-7 chalkboard-card rounded-3xl p-5 sm:p-7 border-2 border-tigerGold/40 flex flex-col justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display text-xl text-tigerGold">Mapa Interno de Referência</h3>
+                            <p class="text-xs text-creamMuted">Esquema simplificado dos corredores — Mercado Municipal Paulistano</p>
+                        </div>
+                        <span class="bg-tigerOrange text-white text-xs font-bold px-3 py-1 rounded-full animate-pulse">
+                            Você nos encontra aqui!
+                        </span>
+                    </div>
+
+                    <div class="relative w-full bg-slateDark rounded-2xl border border-white/10 p-3 sm:p-4 overflow-x-auto">
+                        <svg viewBox="0 0 680 390" class="w-full min-w-[540px] h-auto rounded-xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Fundo Planta Mercadão -->
+                            <rect width="680" height="390" rx="12" fill="#181818"/>
+                            
+                            <!-- Grade sutil -->
+                            <g stroke="#2a2a2a" stroke-width="1">
+                                <line x1="0" y1="65" x2="680" y2="65"/>
+                                <line x1="0" y1="190" x2="680" y2="190"/>
+                                <line x1="0" y1="315" x2="680" y2="315"/>
+                                <line x1="150" y1="0" x2="150" y2="390"/>
+                                <line x1="415" y1="0" x2="415" y2="390"/>
+                            </g>
+
+                            <!-- Corredor Horizontal: Entrada 11 (vindo da direita) -->
+                            <rect x="35" y="160" width="610" height="60" rx="8" fill="#2b241f"/>
+                            <line x1="45" y1="190" x2="635" y2="190" stroke="#f37021" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.75"/>
+
+                            <!-- Corredor Vertical Esquerdo: Entrada 8 (subindo de baixo) -->
+                            <rect x="122" y="32" width="56" height="310" rx="8" fill="#2b241f"/>
+                            <line x1="150" y1="40" x2="150" y2="335" stroke="#f5b027" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.6"/>
+
+                            <!-- Corredor Vertical Principal: Entrada 9 (subindo de baixo) -->
+                            <rect x="387" y="32" width="56" height="310" rx="8" fill="#2b241f"/>
+                            <line x1="415" y1="40" x2="415" y2="335" stroke="#f5b027" stroke-width="2.5" stroke-dasharray="7 7" opacity="0.7"/>
+
+                            <!-- Setores laterais à esquerda do cruzamento 11 x 8 -->
+                            <rect x="35" y="42" width="76" height="106" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+                            <text x="73" y="92" text-anchor="middle" fill="#a8a096" font-family="Inter, sans-serif" font-size="11" font-weight="600">Boxes &amp;</text>
+                            <text x="73" y="107" text-anchor="middle" fill="#a8a096" font-family="Inter, sans-serif" font-size="11" font-weight="600">Corredor</text>
+
+                            <rect x="35" y="232" width="76" height="106" rx="10" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+                            <text x="73" y="282" text-anchor="middle" fill="#a8a096" font-family="Inter, sans-serif" font-size="11" font-weight="600">Boxes &amp;</text>
+                            <text x="73" y="297" text-anchor="middle" fill="#a8a096" font-family="Inter, sans-serif" font-size="11" font-weight="600">Corredor</text>
+
+                            <!-- QUADRANTE SUPERIOR ESQUERDO (11 x 9): TIGRÃO LANCHONETE -->
+                            <rect x="190" y="42" width="184" height="106" rx="12" fill="#2d2017" stroke="#f5b027" stroke-width="2.5"/>
+                            <text x="282" y="74" text-anchor="middle" fill="#f5b027" font-family="Inter, sans-serif" font-size="10" font-weight="800" letter-spacing="1.2">VOCÊ ESTÁ AQUI</text>
+                            <text x="282" y="99" text-anchor="middle" fill="#f37021" font-family="Fredoka, sans-serif" font-size="22" font-weight="bold">TIGRÃO</text>
+                            <text x="282" y="118" text-anchor="middle" fill="#f8f5f0" font-family="Inter, sans-serif" font-size="11" font-weight="800" letter-spacing="0.8">LANCHONETE • AQUI!</text>
+                            <text x="282" y="135" text-anchor="middle" fill="#d6cfc4" font-family="Inter, sans-serif" font-size="10">Cruzamento Entradas 11 × 9</text>
+
+                            <!-- QUADRANTE SUPERIOR DIREITO (11 x 9): LA NOTA (SORVETERIA DE GELATO) -->
+                            <rect x="456" y="42" width="174" height="106" rx="12" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+                            <text x="543" y="76" text-anchor="middle" fill="#f5b027" font-family="Inter, sans-serif" font-size="10" font-weight="700" letter-spacing="0.8">SORVETERIA DE GELATO</text>
+                            <text x="543" y="100" text-anchor="middle" fill="#f8f5f0" font-family="Fredoka, sans-serif" font-size="20" font-weight="bold">La Nota</text>
+                            <text x="543" y="120" text-anchor="middle" fill="#d6cfc4" font-family="Inter, sans-serif" font-size="11">Gelatos Artesanais</text>
+
+                            <!-- QUADRANTE INFERIOR ESQUERDO (11 x 9): RESTAURANTE -->
+                            <rect x="190" y="232" width="184" height="106" rx="12" fill="#242424" stroke="#3a3a3a" stroke-width="1.5"/>
+                            <text x="282" y="280" text-anchor="middle" fill="#f8f5f0" font-family="Fredoka, sans-serif" font-size="18" font-weight="bold">Restaurante</text>
+                            <text x="282" y="300" text-anchor="middle" fill="#d6cfc4" font-family="Inter, sans-serif" font-size="11">Refeições &amp; Pratos</text>
+
+                            <!-- QUADRANTE INFERIOR DIREITO (11 x 9): DONA DIVA DOCES -->
+                            <rect x="456" y="232" width="174" height="106" rx="12" fill="#242424" stroke="#8c3b2b" stroke-width="1.5" stroke-dasharray="4 4"/>
+                            <text x="543" y="274" text-anchor="middle" fill="#f8f5f0" font-family="Inter, sans-serif" font-size="13" font-weight="700">Dona Diva Doces</text>
+                            <text x="543" y="292" text-anchor="middle" fill="#d6cfc4" font-family="Inter, sans-serif" font-size="11">(Sobremesas)</text>
+                            <text x="543" y="312" text-anchor="middle" fill="#f5b027" font-family="Inter, sans-serif" font-size="11" font-weight="600">Rua L • Box 29-32</text>
+
+                            <!-- Cruzamento Esquerdo: Entrada 11 x Entrada 8 -->
+                            <circle cx="150" cy="190" r="18" fill="#f5b027" opacity="0.22"/>
+                            <circle cx="150" cy="190" r="9" fill="#1c1c1c" stroke="#f5b027" stroke-width="2.5"/>
+                            <text x="150" y="151" text-anchor="middle" fill="#f5b027" font-family="Inter, sans-serif" font-size="10" font-weight="800">11 × 8</text>
+
+                            <!-- Cruzamento Principal: Entrada 11 x Entrada 9 -->
+                            <circle cx="415" cy="190" r="28" fill="#f37021" opacity="0.25" class="pulse-marker"/>
+                            <circle cx="415" cy="190" r="16" fill="#f37021" stroke="#f5b027" stroke-width="3"/>
+                            <text x="415" y="151" text-anchor="middle" fill="#f5b027" font-family="Inter, sans-serif" font-size="10.5" font-weight="800">11 × 9</text>
+
+                            <!-- Placa Entrada 11 (à direita, apontando para a esquerda) -->
+                            <rect x="515" y="172" width="136" height="36" rx="18" fill="#f37021"/>
+                            <text x="583" y="195" text-anchor="middle" fill="#ffffff" font-family="Inter, sans-serif" font-size="13" font-weight="800" letter-spacing="0.5">⬅ ENTRADA 11</text>
+
+                            <!-- Placa Entrada 8 (embaixo à esquerda, subindo) -->
+                            <rect x="85" y="346" width="130" height="32" rx="16" fill="#f5b027"/>
+                            <text x="150" y="367" text-anchor="middle" fill="#1c1c1c" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.5">⬆ ENTRADA 8</text>
+
+                            <!-- Placa Entrada 9 (embaixo à direita do esquema, subindo) -->
+                            <rect x="350" y="346" width="130" height="32" rx="16" fill="#f5b027"/>
+                            <text x="415" y="367" text-anchor="middle" fill="#1c1c1c" font-family="Inter, sans-serif" font-size="12.5" font-weight="800" letter-spacing="0.5">⬆ ENTRADA 9</text>
+                        </svg>
+                    </div>
+
+                    <!-- Legenda do Mapa -->
+                    <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs text-creamMuted">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-tigerGold inline-block"></span>
+                            <span>Entradas 8 e 9 (Inferior)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3.5 h-3.5 rounded-full bg-tigerOrange inline-block"></span>
+                            <span>Entrada 11 (Direita)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-tigerGold font-bold">🍨 Sorveteria La Nota &amp; 🍰 Dona Diva Doces</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informações de Endereço, Como Chegar e Horários -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+                    <div class="chalkboard-card rounded-3xl p-6 sm:p-7 border border-terracotta/50 space-y-5">
+                        <div>
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-tigerOrange">Endereço Oficial</span>
+                            <h3 class="font-display text-2xl text-creamText mt-1">Mercado Municipal de São Paulo</h3>
+                            <p class="text-sm text-creamMuted mt-1 leading-relaxed">
+                                Rua da Cantareira, 306 — Centro Histórico de São Paulo, SP<br>
+                                CEP 01024-900 • Piso Térreo
+                            </p>
+                        </div>
+
+                        <div class="bg-slateDark/80 rounded-2xl p-4 border border-tigerGold/25 space-y-2.5">
+                            <h4 class="font-bold text-sm text-tigerGold flex items-center gap-2">
+                                🧭 Dica Rápida de Localização
+                            </h4>
+                            <p class="text-xs text-creamMuted leading-relaxed">
+                                Ao entrar pela <strong class="text-creamText">Entrada 11</strong> (à direita) ou subir pelas <strong class="text-creamText">Entradas 8 e 9</strong> (embaixo), você encontrará o cruzamento <strong class="text-tigerGold">11 × 8</strong> à esquerda e o cruzamento <strong class="text-tigerOrange">11 × 9</strong> onde fica a <strong class="text-creamText">Tigrão Lanchonete</strong>, ao lado da sorveteria <strong class="text-creamText">La Nota</strong> e próximo à <strong class="text-creamText">Dona Diva Doces</strong>.
+                            </p>
+                        </div>
+
+                        <div class="space-y-2 text-sm border-t border-white/10 pt-4">
+                            <div class="flex justify-between">
+                                <span class="text-creamMuted">Segunda a Sábado:</span>
+                                <span class="font-bold text-creamText">06h00 às 18h00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-creamMuted">Domingos e Feriados:</span>
+                                <span class="font-bold text-creamText">06h00 às 16h00</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-creamMuted">Café da Manhã (Matinais):</span>
+                                <span class="font-bold text-tigerGold">Até às 12h00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Mercado+Municipal+de+Sao+Paulo+Rua+da+Cantareira+306" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-tigerOrange hover:bg-orange-500 text-white font-extrabold text-sm py-3.5 px-4 rounded-2xl shadow-lg transition-all">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            <span>Abrir no Google Maps</span>
+                        </a>
+                        <a href="https://waze.com/ul?q=Mercado%20Municipal%20de%20Sao%20Paulo" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 bg-slateBoard hover:bg-terracotta/40 text-creamText border border-tigerGold/50 font-bold text-sm py-3.5 px-4 rounded-2xl transition-all">
+                            <span>🚗 Rota via Waze</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-slateDark border-t border-terracotta/40 pt-10 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                <div class="text-center md:text-left">
+                    <span class="font-display text-2xl text-tigerOrange logo-stroke">TIGRÃO LANCHONETE</span>
+                    <p class="text-xs text-creamMuted mt-1">
+                        Mercado Municipal de São Paulo • Cruzamento das Entradas 11 × 9 (próx. à 11 × 8)
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs">
+                    <span class="bg-slateBoard border border-white/10 px-3 py-1.5 rounded-full text-creamMuted">
+                        🥪 Mortadela Ceratti Original
+                    </span>
+                    <span class="bg-slateBoard border border-white/10 px-3 py-1.5 rounded-full text-creamMuted">
+                        🥟 Pastéis Fritos na Hora
+                    </span>
+                    <span class="bg-slateBoard border border-white/10 px-3 py-1.5 rounded-full text-tigerGold font-semibold">
+                        🍨 Vizinho: Gelato La Nota
+                    </span>
+                </div>
+            </div>
+            <p class="text-center text-xs text-creamMuted/70 pt-6">
+                Preços sujeitos a alteração no balcão • Valores expressos em Reais (R$) • Tigrão Lanchonete — Mercadão SP.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Faixa inferior listrada de tigre -->
+    <div class="h-2.5 w-full tiger-stripe-bar"></div>
+
+    <!-- MODAL / GAVETA "MINHA COMANDA" (SIMULADOR DE PEDIDO) -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end sm:items-center justify-center min-h-screen px-0 sm:px-4 pt-4 pb-0 sm:pb-20 text-center">
+            <div onclick="toggleCartModal()" class="fixed inset-0 bg-black/80 backdrop-blur-xs transition-opacity" aria-hidden="true"></div>
+
+            <div class="relative inline-block align-bottom bg-slateBoard border-t-2 sm:border-2 border-tigerGold rounded-t-3xl sm:rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all w-full max-w-lg">
+                <div class="bg-terracottaDark px-6 py-4 flex items-center justify-between border-b border-tigerGold/30">
+                    <div class="flex items-center gap-2.5">
+                        <span class="text-2xl">🧾</span>
+                        <div>
+                            <h3 class="font-display text-xl text-creamText" id="modal-title">Minha Comanda</h3>
+                            <p class="text-[11px] text-creamMuted">Simulador de pedido para facilitar no balcão</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleCartModal()" class="text-creamMuted hover:text-white p-1 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+
+                <div id="cart-items-container" class="p-6 max-h-80 overflow-y-auto space-y-3">
+                    <!-- Preenchido via JS -->
+                </div>
+
+                <div class="bg-slateDark px-6 py-4 border-t border-white/10 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-creamMuted">Total Estimado:</span>
+                        <span id="cart-total" class="font-display text-2xl text-tigerGold">R$ 0,00</span>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="clearCart()" class="px-4 py-3 rounded-xl border border-white/15 text-xs font-bold text-creamMuted hover:text-white hover:bg-white/5 transition-colors">
+                            Limpar
+                        </button>
+                        <button onclick="toggleCartModal()" class="flex-1 py-3 px-4 rounded-xl bg-tigerOrange hover:bg-orange-500 text-white font-extrabold text-sm shadow-lg transition-colors">
+                            Continuar Escolhendo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-  </section>
 
-  <!-- Seção Cardápio Completo -->
-  <section id="cardapio" class="py-14 sm:py-20">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <!-- Cabeçalho do Cardápio -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="font-heading text-xs uppercase tracking-[0.25em] text-tigrao-orange block mb-2">Cardápio Bilíngue • Português / English</span>
-        <h2 class="font-display text-3xl sm:text-4xl text-tigrao-cream tracking-wide mb-3">NOSSO CARDÁPIO</h2>
-        <p class="text-tigrao-muted text-sm sm:text-base">
-          Explore todas as opções servidas na lanchonete e toque em <span class="text-tigrao-amber font-semibold">+ Comanda</span> para simular o valor do seu pedido antes de pedir no balcão.
-        </p>
-      </div>
-
-      <!-- Busca e Filtro -->
-      <div class="mb-8 space-y-4">
-        <div class="relative max-w-md mx-auto">
-          <svg class="w-5 h-5 text-tigrao-muted absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-          <input
-            type="text"
-            id="search-input"
-            placeholder="Buscar pastel, mortadela, suco, cerveja..."
-            class="w-full pl-11 pr-4 py-3 rounded-xl bg-tigrao-chalk border border-amber-500/25 text-tigrao-cream placeholder-tigrao-muted/70 focus:outline-none focus:border-tigrao-orange text-sm"
-          />
+    <!-- TOAST DE CONFIRMAÇÃO -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slateBoard border-2 border-tigerGold text-creamText px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5">
+            <span class="text-tigerGold text-lg">✓</span>
+            <span id="toast-message" class="text-xs sm:text-sm font-bold">Item adicionado à comanda!</span>
         </div>
-
-        <!-- Abas de Categorias -->
-        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 justify-start lg:justify-center">
-          <!-- Gerado via JS -->
-        </div>
-      </div>
-
-      <!-- Grade do Cardápio -->
-      <div id="menu-container" class="space-y-10">
-        <!-- Gerado via JS -->
-      </div>
     </div>
-  </section>
 
-  <!-- Divisória Tigre -->
-  <div class="tiger-stripe-bar w-full"></div>
+    <!-- DADOS COMPLETOS DO CARDÁPIO E LÓGICA INTERATIVA -->
+    <script>
+        const menuData = [
+            {
+                id: 'pasteis',
+                title: 'Pastéis',
+                subtitle: 'Fried Pastry • Crocantes e sequinhos na hora',
+                badge: '16 Sabores',
+                items: [
+                    { name: 'Bacalhau', desc: 'Com queijo ou catupiry', en: 'Codfish (with cheese or catupiry)', price: 50.00 },
+                    { name: 'Calabresa', desc: 'Com queijo ou catupiry', en: 'Sausage (with cheese or catupiry)', price: 40.00 },
+                    { name: 'Camarão', desc: 'Com queijo ou catupiry', en: 'Shrimp (with cheese or catupiry)', price: 60.00 },
+                    { name: 'Carne Seca', desc: 'Com queijo ou catupiry', en: 'Dried meat (with cheese or catupiry)', price: 50.00 },
+                    { name: 'Atum', desc: 'Com queijo ou catupiry', en: 'Tuna (with cheese or catupiry)', price: 40.00 },
+                    { name: 'Pizza', desc: 'Com queijo mussarela, tomate e orégano', en: 'Pizza', price: 35.00 },
+                    { name: 'Frango', desc: 'Com queijo ou catupiry', en: 'Chicken (with cheese or catupiry)', price: 40.00 },
+                    { name: 'Palmito', desc: 'Com queijo ou catupiry', en: 'Palm heart (with cheese or catupiry)', price: 45.00 },
+                    { name: 'Carne', desc: 'Com queijo ou catupiry', en: 'Ground beef (with cheese or catupiry)', price: 45.00 },
+                    { name: 'Bauru', desc: 'Com queijo mussarela, presunto, tomate e orégano', en: '"Bauru" ham, cheese, tomato and oregano', price: 40.00 },
+                    { name: 'Queijo', desc: 'Com queijo mussarela derretido', en: 'Cheese', price: 35.00 },
+                    { name: 'Mortadela Ceratti', desc: 'Com queijo ou catupiry', en: 'Ceratti mortadella (with cheese or catupiry)', price: 45.00 },
+                    { name: 'Dois Queijos', desc: 'Com queijo mussarela e catupiry', en: 'Two-cheese mix (mozzarella and catupiry)', price: 45.00 },
+                    { name: 'Pernil Desfiado', desc: 'Com queijo ou catupiry', en: 'Shredded pork (with cheese or catupiry)', price: 50.00 },
+                    { name: 'Light', desc: 'Com mussarela de búfala, rúcula, tomate seco, peito de frango defumado Ceratti', en: 'Light (with buffalo mozzarella, arugula, sun-dried tomatoes, and Ceratti smoked chicken breast)', price: 55.00 },
+                    { name: 'Vegetariano', desc: 'Mussarela de búfala, rúcula, tomate seco e palmito', en: 'Vegetarian (buffalo mozzarella, arugula, sun-dried tomatoes, and hearts of palm)', price: 55.00 },
+                ]
+            },
+            {
+                id: 'sanduiches',
+                title: 'Sanduíches',
+                subtitle: 'Sandwiches • Nossa Mortadela é Ceratti',
+                badge: 'Clássicos & Especiais',
+                items: [
+                    { name: 'Tigrão', desc: 'Sanduíche de mortadela Bologna Ceratti na chapa, com tomate seco, queijo mussarela e alface', en: 'Ceratti bologna mortadella sandwich, griddled, with sun-dried tomatoes, mozzarella cheese, and lettuce', price: 60.00 },
+                    { name: 'Da Casa', desc: 'Mortadela italiana gourmet Geovanni Ceratti, mussarela de búfala, tomate seco, rúcula e cebola roxa caramelizada', en: 'Gourmet Italian mortadella (Geovanni - Ceratti), buffalo mozzarella, sun-dried tomatoes, arugula, and caramelized red onions', price: 65.00 },
+                    { name: 'Mortadela com Dois Queijos', desc: 'Lanche de mortadela Bologna Ceratti com queijos cheddar e mussarela', en: 'Ceratti Bologna mortadella sandwich with cheddar and mozzarella cheeses', price: 60.00 },
+                    { name: 'Simples (300g Mortadela)', desc: '300g de mortadela Bologna Ceratti frio ou na chapa com acompanhamentos de sua escolha', en: '300g of Ceratti Bologna mortadella, served cold or griddled, with accompaniments of your choice', price: 50.00 },
+                    { name: 'Pernil', desc: 'Lanche de pernil suíno marinado no vinho branco e finalizado na chapa com o molho da marinada, acompanha também queijo mussarela e vinagrete', en: 'Pork loin sandwich marinated in white wine and finished on the griddle with its own marinade sauce, served with mozzarella cheese and vinaigrette', price: 55.00 },
+                    { name: 'Carne Seca', desc: 'Carne seca desfiada e finalizada na chapa com queijo mussarela, tomate seco no pão francês', en: 'Shredded dried beef finished on the griddle with mozzarella cheese and sun-dried tomatoes, served on French bread', price: 55.00 },
+                    { name: 'Filé de Frango Grelhado', desc: 'Filé de frango grelhado com queijo no pão francês', en: 'Grilled chicken fillet with cheese on French bread', price: 40.00 },
+                    { name: 'Misto Quente', desc: 'Presunto e queijo aquecidos na chapa', en: 'Ham and cheese heated on the griddle', price: 30.00 },
+                    { name: 'Bauru (Lanche)', desc: 'Presunto, queijo mussarela, tomate e orégano no pão francês', en: 'Ham, mozzarella cheese, tomato, and oregano on French bread', price: 35.00 },
+                    { name: 'Queijo Quente', desc: 'Queijo mussarela aquecido na chapa com pão francês', en: 'Mozzarella cheese heated on the griddle with French bread', price: 30.00 },
+                    { name: 'X Burguer', desc: '2 hambúrgueres de 90g, queijo mussarela e pão francês', en: 'Two 90g beef patties, mozzarella cheese, and French bread', price: 35.00 },
+                    { name: 'X Salada', desc: '2 hambúrgueres de 90g, queijo mussarela, alface, tomate e pão francês', en: 'Two 90g beef patties, mozzarella cheese, lettuce, tomato, and French bread', price: 40.00 },
+                    { name: 'X Tudo', desc: '2 hambúrgueres de 90g, presunto, queijo mussarela, ovo, bacon, alface e tomate no pão francês', en: 'Two 90g beef patties, ham, mozzarella cheese, egg, bacon, lettuce, and tomato on French bread', price: 60.00 },
+                    { name: 'X Calabresa', desc: 'Calabresa defumada Ceratti, com queijo mussarela no pão francês', en: 'Ceratti smoked calabresa sausage with mozzarella cheese on French bread', price: 45.00 },
+                    { name: 'Lanche de Picanha', desc: 'Com vinagrete e queijo mussarela no pão francês', en: 'Picanha sandwich (with vinaigrette salsa and mozzarella cheese on French bread)', price: 60.00 },
+                    { name: 'Lanche de Bacalhau', desc: 'Com vinagrete e queijo mussarela no pão francês', en: 'Codfish sandwich (with vinaigrette salsa and mozzarella cheese on French bread)', price: 60.00 },
+                ],
+                addons: [
+                    { name: 'Tomate Seco', price: 10.00 },
+                    { name: 'Queijo Mussarela', price: 8.00 },
+                    { name: 'Queijo Cheddar', price: 10.00 },
+                    { name: 'Mussarela de Búfala', price: 10.00 },
+                    { name: 'Alface', price: 5.00 },
+                    { name: 'Tomate Fresco', price: 5.00 },
+                    { name: 'Rúcula', price: 5.00 },
+                    { name: 'Cebola Roxa Caramelizada', price: 5.00 },
+                    { name: 'Cebola Roxa', price: 5.00 },
+                    { name: 'Vinagrete', price: 5.00 },
+                ]
+            },
+            {
+                id: 'porcoes',
+                title: 'Porções & Saladas',
+                subtitle: 'Portions & Salads • Para compartilhar',
+                badge: 'No Rechaud & Fritas',
+                items: [
+                    { name: 'Batata Frita Simples', desc: 'Batata palito frita crocante', en: 'Simple french fries', price: 35.00 },
+                    { name: 'Batata Frita Completa', desc: 'Porção de batata palito frita e coberta com queijo cheddar e bacon', en: 'Portion of French fries topped with cheddar cheese and bacon', price: 50.00 },
+                    { name: 'Bolinhos de Bacalhau (10 un)', desc: '10 unidades de bolinhos de bacalhau fritos', en: '10 un fried Codfish dumpling', price: 70.00 },
+                    { name: 'Bolinhos Dona Diva (6 un)', desc: '6 unidades de bolinhos de mortadela Ceratti Bologna ralada com queijo e alho-poró, acompanhados de geleia de pimenta agridoce', en: '6 units of Ceratti Bologna mortadella fritters with cheese and leeks, served with sweet chili pepper jam', price: 40.00 },
+                    { name: 'Torresmo', desc: 'Duas fatias generosas de torresmo de rolo fritos e sequinhos com azeitona e pimenta biquinho', en: 'Two generous slices of crispy rolled pork crackling, served with olives and biquinho peppers', price: 70.00 },
+                    { name: 'Calabresa Acebolada', desc: 'Calabresa Ceratti fatiada na chapa com cebolas, pimentas biquinho e azeitonas. Acompanha batata frita, pãozinho fatiado, farofa e vinagrete', en: 'Portion of sliced Ceratti calabresa sausage, grilled with sliced onions, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', price: 65.00 },
+                    { name: 'Contrafilé no Rechaud', desc: 'Contrafilé em tiras na chapa com cebolas, pimentas biquinho e azeitonas. Acompanha batata frita, pãozinho fatiado, farofa e vinagrete', en: 'Portion of strip-cut sirloin, grilled on the griddle with sliced onions, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', price: 120.00 },
+                    { name: 'Picanha no Rechaud', desc: 'Picanha em tiras na chapa com cebolas, alho torrado, pimentas biquinho e azeitonas. Acompanha batata frita, pãozinho fatiado, farofa e vinagrete', en: 'Portion of strip-cut picanha, grilled on the griddle with sliced onions, toasted garlic, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', price: 130.00 },
+                    { name: 'Bolinhos de Carne Seca (6 un)', desc: '6 unidades de bolinhos de massa de abóbora e recheio de carne seca desfiada e queijo mussarela, acompanha molho vinagrete', en: '6 pumpkin fritters filled with shredded beef and mozzarella, served with vinaigrette', price: 60.00 },
+                    { name: 'Salada Tigrão', desc: 'Salada composta de rúcula, alface, tomate, cebola e palmito', en: 'Salad made with arugula, lettuce, tomato, onion, and hearts of palm', price: 35.00 },
+                    { name: 'Salada Simples', desc: 'Salada composta por alface crespa, tomate e cebola', en: 'Salad made with leaf lettuce, tomato, and onion', price: 25.00 },
+                ]
+            },
+            {
+                id: 'matinais',
+                title: 'Matinais (Até às 12h)',
+                subtitle: 'Breakfast • Servido até 12h00',
+                badge: 'Manhã',
+                items: [
+                    { name: 'Café', desc: 'Café coado quentinho', en: 'Coffee', price: 6.00 },
+                    { name: 'Pingado', desc: 'Café com leite', en: 'Coffee with milk', price: 8.00 },
+                    { name: 'Café Expresso', desc: 'Expresso tradicional', en: 'Espresso', price: 10.00 },
+                    { name: 'Café Expresso Duplo', desc: 'Dose dupla de expresso', en: 'Double espresso', price: 14.00 },
+                    { name: 'Cappuccino', desc: 'Cremoso e aromático', en: 'Cappuccino', price: 20.00 },
+                    { name: 'Achocolatado Quente', desc: 'Quentinho para começar o dia', en: 'Hot chocolate', price: 10.00 },
+                    { name: 'Chás Quentes', desc: 'Camomila, erva-doce ou hortelã', en: 'Hot teas (chamomile, anise, or mint)', price: 10.00 },
+                    { name: 'Achocolatado Gelado', desc: 'Refrescante', en: 'Cold chocolate', price: 16.00 },
+                    { name: 'Pão c/ Manteiga na Chapa', desc: 'Pão francês na chapa com manteiga', en: 'Griddled bread with butter', price: 10.00 },
+                    { name: 'Pão na Chapa Saída Requeijão', desc: 'Pão na chapa com requeijão na saída', en: 'Griddled bread with requeijão spread', price: 12.00 },
+                    { name: 'Pão c/ Requeijão na Chapa', desc: 'Requeijão tostado na chapa', en: 'Griddled bread with requeijão', price: 12.00 },
+                    { name: 'Pão com Catupiry na Chapa (Casquinha)', desc: 'Casquinha crocante de Catupiry na chapa', en: 'Griddled bread with Catupiry', price: 15.00 },
+                    { name: 'Pão com Ovos e Queijo', desc: 'Pão francês com ovos e queijo', en: 'Bread with eggs and cheese', price: 20.00 },
+                    { name: 'Ovos Mexidos no Prato', desc: 'Porção de ovos mexidos', en: 'Scrambled eggs', price: 20.00 },
+                    { name: 'Coxinha de Frango', desc: 'Salgado tradicional', en: 'Chicken croquette (coxinha)', price: 12.00 },
+                    { name: 'Coxinha de Frango c/ Catupiry', desc: 'Com recheio cremoso de Catupiry', en: 'Chicken croquette (coxinha) with Catupiry', price: 12.00 },
+                    { name: 'Bolinho de Bacalhau (Unidade)', desc: 'Unidade individual', en: 'Codfish fritter', price: 17.00 },
+                    { name: 'Bolinho de Mortadela c/ Queijo', desc: 'Bolinho recheado com mortadela e queijo', en: 'Mortadella and cheese fritter', price: 12.00 },
+                    { name: 'Bolinho de Abóbora c/ Carne Seca c/ Queijo', desc: 'Massa de abóbora com carne seca e queijo', en: 'Pumpkin fritter stuffed with shredded dried beef and cheese', price: 17.00 },
+                ]
+            },
+            {
+                id: 'sucos',
+                title: 'Sucos 400ml & Caldo de Cana',
+                subtitle: '400 ml Juice & Sugar Cane Juice • Sucos com leite: +R$ 2,00',
+                badge: 'Naturais',
+                items: [
+                    { name: 'Suco Acerola 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Acerola juice', price: 18.00 },
+                    { name: 'Suco Abacaxi 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Pineapple juice', price: 18.00 },
+                    { name: 'Suco Abacaxi com Hortelã 400ml', desc: 'Refrescante 400ml', en: 'Pineapple with mint juice', price: 18.00 },
+                    { name: 'Suco Amora 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Blackberry juice', price: 18.00 },
+                    { name: 'Suco Açaí 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Açaí juice', price: 18.00 },
+                    { name: 'Suco Cajá 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Cajá juice', price: 18.00 },
+                    { name: 'Suco Caju 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Cashew fruit juice', price: 18.00 },
+                    { name: 'Suco Cupuaçu 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Cupuaçu juice', price: 18.00 },
+                    { name: 'Suco Frutas Vermelhas 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Red berries juice', price: 18.00 },
+                    { name: 'Suco Graviola 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Soursop juice', price: 18.00 },
+                    { name: 'Suco Laranja 400ml', desc: 'Espremido na hora 400ml', en: 'Orange juice', price: 18.00 },
+                    { name: 'Suco Limão 400ml', desc: 'Natural 400ml', en: 'Lime juice', price: 18.00 },
+                    { name: 'Suco Morango 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Strawberry juice', price: 18.00 },
+                    { name: 'Suco Maracujá 400ml', desc: 'Natural 400ml (com leite +R$ 2,00)', en: 'Passion fruit juice', price: 18.00 },
+                    { name: 'Suco Mercadão 400ml', desc: 'Suco de laranja batido com frutas vermelhas', en: 'Orange juice blended with red berries', price: 22.00 },
+                    { name: 'Jarra de Suco (Um Sabor)', desc: 'Jarra para compartilhar', en: 'Pitcher — One flavor', price: 50.00 },
+                    { name: 'Jarra de Suco (Dois Sabores ou Maracujá)', desc: 'Jarra dois sabores ou maracujá', en: 'Pitcher — Two flavors or passion fruit', price: 60.00 },
+                    { name: 'Caldo de Cana — Copo 400ml', desc: 'Moído na hora e bem gelado', en: 'Sugar cane juice — 400 ml cup', price: 12.00 },
+                    { name: 'Caldo de Cana — Garrafa 500ml', desc: 'Garrafa 500ml', en: 'Sugar cane juice — 500 ml bottle', price: 16.00 },
+                    { name: 'Caldo de Cana — Jarra 1,2 Litros', desc: 'Jarra 1,2 litros', en: 'Sugar cane juice — 1.2 L jug', price: 32.00 },
+                ]
+            },
+            {
+                id: 'bebidas',
+                title: 'Chás Gelados, Bebidas & Cervejas',
+                subtitle: 'Iced Tea, Beverages & Beers',
+                badge: 'Geladas',
+                items: [
+                    { name: 'Chá Gelado Capim Santo', desc: 'Chá de capim santo com abacaxi, gengibre, gelo e adoçado com mel', en: 'Lemongrass tea with pineapple, ginger, ice, and sweetened with honey', price: 25.00 },
+                    { name: 'Chá Gelado Da Casa', desc: 'Chá mate com semente de umburana, limão tahiti, adoçado com xarope natural de rapadura', en: 'Mate tea with umburana seeds and Tahitian lime, sweetened with natural rapadura syrup', price: 25.00 },
+                    { name: 'Chá Gelado Hortelã', desc: 'Chá de hortelã com suco de laranja, adoçado com xarope natural de acerola', en: 'Mint tea with orange juice, sweetened with natural acerola syrup', price: 25.00 },
+                    { name: 'Chá Gelado Tigrão', desc: 'Chá de hibisco com polpa natural de manga, sumo de limão tahiti e xarope de açúcar', en: 'Hibiscus tea with natural mango pulp, Tahitian lime juice, and sugar syrup', price: 25.00 },
+                    { name: 'Água Mineral 500ml', desc: 'Sem gás', en: 'Mineral water 500ml', price: 7.00 },
+                    { name: 'Água Mineral c/ Gás 500ml', desc: 'Com gás', en: 'Sparkling mineral water 500ml', price: 7.00 },
+                    { name: 'H2OH! 500ml', desc: '500ml', en: 'H2OH! 500ml', price: 10.00 },
+                    { name: 'Refrigerante Lata 350ml', desc: 'Lata 350ml', en: 'Soft drink 350ml', price: 8.00 },
+                    { name: 'Corona 600ml', desc: 'Garrafa 600ml', en: 'Corona 600ml', price: 23.00 },
+                    { name: 'Heineken 600ml', desc: 'Garrafa 600ml', en: 'Heineken 600ml', price: 22.00 },
+                    { name: 'Original 600ml', desc: 'Garrafa 600ml', en: 'Original 600ml', price: 20.00 },
+                    { name: 'Spaten 600ml', desc: 'Garrafa 600ml', en: 'Spaten 600ml', price: 20.00 },
+                    { name: 'Amstel 600ml', desc: 'Garrafa 600ml', en: 'Amstel 600ml', price: 20.00 },
+                    { name: 'Cerveja (Long Neck)', desc: 'Long neck gelada', en: 'Beer (Long Neck)', price: 15.00 },
+                    { name: 'Chopp Brahma', desc: 'Chopp tirado na hora', en: 'Brahma Draft Beer', price: 15.00 },
+                ]
+            }
+        ];
 
-  <!-- Seção de Localização (Aba / Seção dedicada solicitada) -->
-  <section id="localizacao" class="py-16 sm:py-20 bg-gradient-to-b from-tigrao-chalk to-tigrao-slate relative">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-        <div>
-          <span class="inline-flex items-center gap-1.5 font-heading text-xs uppercase tracking-[0.22em] text-tigrao-orange mb-2">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            Como Chegar no Mercadão
-          </span>
-          <h2 class="font-display text-3xl sm:text-4xl text-tigrao-cream">LOCALIZAÇÃO</h2>
-        </div>
-        <p class="text-tigrao-muted text-sm max-w-md">
-          Estamos situados no interior do <strong class="text-tigrao-cream">Mercado Municipal de São Paulo</strong>, no cruzamento do corredor da <strong class="text-tigrao-amber">Entrada 11 com a Entrada 9</strong> (logo após o cruzamento da 11 com a 8).
-        </p>
-      </div>
+        let currentCategory = 'todos';
+        let cart = [];
 
-      <div class="grid lg:grid-cols-12 gap-8 items-stretch">
-        <!-- Mapa Esquemático Interno (Cruzamento Entrada 11 x Entrada 8 e 11 x Entrada 9) -->
-        <div class="lg:col-span-7 chalkboard-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <div>
-                <h3 class="font-heading text-xl uppercase text-tigrao-amber">Mapa Interno de Referência</h3>
-                <p class="text-xs text-tigrao-muted">Esquema simplificado dos corredores — Mercado Municipal Paulistano</p>
-              </div>
-              <span class="px-3 py-1 rounded-full bg-tigrao-orange text-white font-heading text-xs uppercase tracking-wider">
-                Você nos encontra aqui!
-              </span>
-            </div>
+        function formatBRL(val) {
+            return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
 
-            <!-- Diagrama SVG dos corredores do Mercadão -->
-            <div class="bg-tigrao-slate/90 border border-white/10 rounded-xl p-4 sm:p-5 overflow-x-auto">
-              <svg viewBox="0 0 680 390" class="w-full min-w-[540px] h-auto" role="img" aria-label="Mapa interno do Mercado Municipal mostrando o cruzamento da Entrada 11 com a Entrada 8 à esquerda e com a Entrada 9 à direita, onde fica a Tigrão Lanchonete">
-                <!-- Grade sutil de fundo -->
-                <g stroke="rgba(255,255,255,0.04)" stroke-width="1">
-                  <line x1="0" y1="65" x2="680" y2="65" />
-                  <line x1="0" y1="190" x2="680" y2="190" />
-                  <line x1="0" y1="315" x2="680" y2="315" />
-                  <line x1="150" y1="0" x2="150" y2="390" />
-                  <line x1="415" y1="0" x2="415" y2="390" />
-                </g>
+        function renderMenu() {
+            const container = document.getElementById('menu-container');
+            const searchTerm = document.getElementById('menu-search').value.toLowerCase().trim();
+            const noResults = document.getElementById('no-results');
 
-                <!-- Corredor Horizontal (Entrada 11 vindo da direita) -->
-                <rect x="35" y="160" width="610" height="60" rx="6" fill="#2d2621" />
-                <line x1="45" y1="190" x2="635" y2="190" stroke="#ea651e" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+            container.innerHTML = '';
+            let totalVisibleItems = 0;
 
-                <!-- Corredor Vertical Esquerdo (Entrada 8 subindo de baixo) -->
-                <rect x="122" y="32" width="56" height="310" rx="6" fill="#2d2621" />
-                <line x1="150" y1="40" x2="150" y2="335" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" opacity="0.55" />
+            menuData.forEach(category => {
+                if (currentCategory !== 'todos' && currentCategory !== category.id) return;
 
-                <!-- Corredor Vertical Principal (Entrada 9 subindo de baixo) -->
-                <rect x="387" y="32" width="56" height="310" rx="6" fill="#2d2621" />
-                <line x1="415" y1="40" x2="415" y2="335" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" opacity="0.65" />
+                const filteredItems = category.items.filter(item =>
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.desc.toLowerCase().includes(searchTerm) ||
+                    item.en.toLowerCase().includes(searchTerm)
+                );
 
-                <!-- Quadra extrema esquerda (antes da Entrada 8) -->
-                <rect x="35" y="42" width="76" height="106" rx="8" fill="#23201e" stroke="rgba(255,255,255,0.1)" />
-                <text x="73" y="92" text-anchor="middle" fill="#8f877d" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Setor</text>
-                <text x="73" y="106" text-anchor="middle" fill="#8f877d" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Lateral</text>
+                if (filteredItems.length === 0) return;
+                totalVisibleItems += filteredItems.length;
 
-                <rect x="35" y="232" width="76" height="106" rx="8" fill="#23201e" stroke="rgba(255,255,255,0.1)" />
-                <text x="73" y="282" text-anchor="middle" fill="#8f877d" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Setor</text>
-                <text x="73" y="296" text-anchor="middle" fill="#8f877d" font-family="Plus Jakarta Sans, sans-serif" font-size="10">Lateral</text>
+                const sectionEl = document.createElement('div');
+                sectionEl.className = 'chalkboard-card rounded-3xl p-6 sm:p-8 border border-terracotta/40';
 
-                <!-- QUADRANTE SUPERIOR ESQUERDO DO CRUZAMENTO 11x9: TIGRÃO LANCHONETE -->
-                <rect x="190" y="42" width="184" height="106" rx="10" fill="#2b211a" stroke="#f59e0b" stroke-width="2.5" />
-                <text x="282" y="74" text-anchor="middle" fill="#fbbf24" font-family="Oswald, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4">VOCÊ ESTÁ AQUI</text>
-                <text x="282" y="99" text-anchor="middle" fill="#ea651e" font-family="Alfa Slab One, cursive" font-size="20">TIGRÃO</text>
-                <text x="282" y="117" text-anchor="middle" fill="#f7f3eb" font-family="Oswald, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">LANCHONETE • AQUI!</text>
-                <text x="282" y="135" text-anchor="middle" fill="#b5ada3" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5">Esquina Entradas 11 × 9</text>
+                let itemsHTML = filteredItems.map(item => `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slateDark/60 border border-white/5 hover:border-tigerOrange/40 transition-all">
+                        <div class="space-y-1 pr-2">
+                            <div class="flex items-baseline gap-2 flex-wrap">
+                                <h4 class="font-bold text-base sm:text-lg text-creamText">${item.name}</h4>
+                            </div>
+                            <p class="text-xs sm:text-sm text-creamMuted leading-snug">${item.desc}</p>
+                            <p class="text-[11px] text-tigerGold/75 italic">${item.en}</p>
+                        </div>
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/10">
+                            <span class="font-display text-lg sm:text-xl text-tigerGold">${formatBRL(item.price)}</span>
+                            <button onclick="addToCart('${item.name.replace(/'/g, "\\'")}', ${item.price}, '${category.title}')" class="px-3.5 py-1.5 rounded-xl bg-terracotta hover:bg-tigerOrange text-white font-bold text-xs transition-colors shadow">
+                                + Comanda
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
 
-                <!-- QUADRANTE SUPERIOR DIREITO DO CRUZAMENTO 11x9: SORVETERIA LA NOTA -->
-                <rect x="456" y="42" width="174" height="106" rx="10" fill="#23201e" stroke="rgba(255,255,255,0.16)" />
-                <text x="543" y="78" text-anchor="middle" fill="#f59e0b" font-family="Oswald, sans-serif" font-size="10" font-weight="600" letter-spacing="1">SORVETERIA DE GELATO</text>
-                <text x="543" y="102" text-anchor="middle" fill="#f7f3eb" font-family="Oswald, sans-serif" font-size="18" font-weight="700" letter-spacing="0.8">LA NOTA</text>
-                <text x="543" y="121" text-anchor="middle" fill="#9c948a" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Gelatos Artesanais</text>
+                let addonsHTML = '';
+                if (category.addons && (!searchTerm || 'acrescente ingredientes lanche adicional'.includes(searchTerm))) {
+                    addonsHTML = `
+                        <div class="mt-8 pt-6 border-t-2 border-dashed border-terracotta/50">
+                            <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                                <div>
+                                    <h4 class="font-display text-xl text-tigerGold uppercase tracking-wide">Acrescente Ingredientes ao seu Lanche</h4>
+                                    <p class="text-xs text-creamMuted">Adicionais extras para deixar seu sanduíche ainda mais completo</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+                                ${category.addons.map(addon => `
+                                    <button onclick="addToCart('Adicional: ${addon.name}', ${addon.price}, 'Adicionais')" class="flex flex-col items-start justify-between p-3 rounded-xl bg-slateDark/80 hover:bg-terracotta/30 border border-white/10 hover:border-tigerGold text-left transition-all group">
+                                        <span class="text-xs font-bold text-creamText group-hover:text-tigerGold">${addon.name}</span>
+                                        <span class="text-xs font-extrabold text-tigerOrange mt-1">+ ${formatBRL(addon.price)}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
 
-                <!-- QUADRANTE INFERIOR ESQUERDO DO CRUZAMENTO 11x9: RESTAURANTE -->
-                <rect x="190" y="232" width="184" height="106" rx="10" fill="#23201e" stroke="rgba(255,255,255,0.16)" />
-                <text x="282" y="282" text-anchor="middle" fill="#f7f3eb" font-family="Oswald, sans-serif" font-size="16" font-weight="700" letter-spacing="0.8">RESTAURANTE</text>
-                <text x="282" y="301" text-anchor="middle" fill="#9c948a" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Refeições &amp; Pratos</text>
+                sectionEl.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-white/10">
+                        <div>
+                            <h3 class="font-display text-2xl sm:text-3xl text-tigerOrange">${category.title}</h3>
+                            <p class="text-xs sm:text-sm text-creamMuted mt-0.5">${category.subtitle}</p>
+                        </div>
+                        <span class="bg-terracotta/30 border border-terracotta text-tigerGold text-xs font-bold px-3.5 py-1 rounded-full">
+                            ${category.badge}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        ${itemsHTML}
+                    </div>
+                    ${addonsHTML}
+                `;
 
-                <!-- QUADRANTE INFERIOR DIREITO DO CRUZAMENTO 11x9: DONA DIVA DOCES -->
-                <rect x="456" y="232" width="174" height="106" rx="10" fill="#23201e" stroke="#b85435" stroke-width="1.5" stroke-dasharray="4 4" />
-                <text x="543" y="275" text-anchor="middle" fill="#f7f3eb" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="700">Dona Diva Doces</text>
-                <text x="543" y="292" text-anchor="middle" fill="#b5ada3" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">(Sobremesas)</text>
-                <text x="543" y="311" text-anchor="middle" fill="#f59e0b" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5">Rua L • Box 29-32</text>
+                container.appendChild(sectionEl);
+            });
 
-                <!-- Ponto de Cruzamento Secundário: Entrada 11 x Entrada 8 (à esquerda) -->
-                <circle cx="150" cy="190" r="18" fill="#f59e0b" opacity="0.2" />
-                <circle cx="150" cy="190" r="9" fill="#262321" stroke="#f59e0b" stroke-width="2" />
-                <text x="150" y="151" text-anchor="middle" fill="#f59e0b" font-family="Oswald, sans-serif" font-size="10" font-weight="700" letter-spacing="0.6">CRUZAMENTO 11 × 8</text>
+            noResults.classList.toggle('hidden', totalVisibleItems > 0);
+        }
 
-                <!-- Ponto de Cruzamento Principal: Entrada 11 x Entrada 9 -->
-                <circle cx="415" cy="190" r="26" fill="#ea651e" opacity="0.25" />
-                <circle cx="415" cy="190" r="16" fill="#ea651e" stroke="#fbbf24" stroke-width="2.5" />
-                <text x="415" y="151" text-anchor="middle" fill="#fbbf24" font-family="Oswald, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.6">CRUZAMENTO 11 × 9</text>
+        function filterCategory(catId) {
+            currentCategory = catId;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === catId) {
+                    btn.classList.remove('bg-slateDark', 'text-creamMuted', 'border', 'border-white/10');
+                    btn.classList.add('bg-tigerOrange', 'text-white');
+                } else {
+                    btn.classList.add('bg-slateDark', 'text-creamMuted', 'border', 'border-white/10');
+                    btn.classList.remove('bg-tigerOrange', 'text-white');
+                }
+            });
+            renderMenu();
+        }
 
-                <!-- Placa Entrada 11 (à direita, entrando para a esquerda) -->
-                <rect x="515" y="172" width="136" height="36" rx="18" fill="#ea651e" />
-                <text x="583" y="195" text-anchor="middle" fill="#ffffff" font-family="Oswald, sans-serif" font-size="14" font-weight="700" letter-spacing="1">⬅ ENTRADA 11</text>
+        function searchMenu() {
+            renderMenu();
+        }
 
-                <!-- Placa Entrada 8 (embaixo à esquerda, subindo) -->
-                <rect x="85" y="346" width="130" height="34" rx="17" fill="#f59e0b" />
-                <text x="150" y="368" text-anchor="middle" fill="#1c1a19" font-family="Oswald, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">⬆ ENTRADA 8</text>
+        function resetFilters() {
+            document.getElementById('menu-search').value = '';
+            filterCategory('todos');
+        }
 
-                <!-- Placa Entrada 9 (embaixo ao centro-direita, subindo) -->
-                <rect x="350" y="346" width="130" height="34" rx="17" fill="#f59e0b" />
-                <text x="415" y="368" text-anchor="middle" fill="#1c1a19" font-family="Oswald, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1">⬆ ENTRADA 9</text>
-              </svg>
-            </div>
-          </div>
+        function addToCart(name, price, category) {
+            const existing = cart.find(item => item.name === name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ name, price, category, qty: 1 });
+            }
+            updateCartBadge();
+            showToast(`"${name}" adicionado à comanda!`);
+        }
 
-          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-tigrao-muted">
-            <span class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-tigrao-amber inline-block"></span> Entradas 8 e 9 (Inferior)
-            </span>
-            <span class="flex items-center gap-1.5">
-              <span class="w-3 h-3 rounded-full bg-tigrao-orange inline-block"></span> Entrada 11 (Direita)
-            </span>
-            <span class="text-tigrao-amber font-medium">🍰 Vizinhos: Gelato La Nota &amp; Dona Diva Doces</span>
-          </div>
-        </div>
+        function updateQty(index, delta) {
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            updateCartBadge();
+            renderCartModal();
+        }
 
-        <!-- Card de Endereço, Dicas de Acesso e Horários -->
-        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
-          <div class="chalkboard-panel rounded-2xl p-6 sm:p-7 space-y-6">
-            <div>
-              <span class="text-xs font-heading uppercase tracking-widest text-tigrao-orange">Ponto de Encontro</span>
-              <h3 class="font-heading text-2xl uppercase text-white mt-1">Mercado Municipal de São Paulo</h3>
-              <p class="text-tigrao-muted text-sm mt-2 leading-relaxed">
-                Rua da Cantareira, 306 — Centro Histórico de São Paulo, SP<br/>
-                CEP 01024-900
-              </p>
-            </div>
+        function clearCart() {
+            cart = [];
+            updateCartBadge();
+            renderCartModal();
+        }
 
-            <div class="p-4 rounded-xl bg-tigrao-orange/15 border border-tigrao-orange/40">
-              <div class="flex items-start gap-3">
-                <div class="w-9 h-9 rounded-lg bg-tigrao-orange text-white flex items-center justify-center shrink-0 mt-0.5 font-display">
-                  !
-                </div>
-                <div>
-                  <h4 class="font-heading text-base uppercase text-tigrao-gold">Referência Exata Dentro do Mercado</h4>
-                  <p class="text-sm text-tigrao-cream/90 mt-1">
-                    <strong>Cruzamento da Entrada 11 com a Entrada 9</strong> (a uma quadra do cruzamento 11 × 8), em frente à sorveteria de gelato <strong>La Nota</strong>. Procure a placa luminosa laranja do <strong>Tigrão Lanchonete</strong> com os pastéis dourados!
-                  </p>
-                </div>
-              </div>
-            </div>
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
 
-            <div class="space-y-3 border-t border-white/10 pt-5 text-sm">
-              <div class="flex items-center justify-between">
-                <span class="text-tigrao-muted">Segunda a Sábado</span>
-                <span class="font-semibold text-tigrao-cream">06h00 às 18h00</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-tigrao-muted">Domingos e Feriados</span>
-                <span class="font-semibold text-tigrao-cream">06h00 às 16h00</span>
-              </div>
-              <div class="flex items-center justify-between">
-                <span class="text-tigrao-muted">Cardápio Matinal</span>
-                <span class="font-semibold text-tigrao-amber">Servido até às 12h00</span>
-              </div>
-            </div>
-          </div>
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            const isHidden = modal.classList.contains('hidden');
+            if (isHidden) {
+                renderCartModal();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
 
-          <!-- Botões de Rota -->
-          <div class="grid sm:grid-cols-2 gap-3">
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Mercado+Municipal+de+Sao+Paulo+Rua+da+Cantareira+306"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-3.5 px-4 rounded-xl bg-tigrao-orange hover:bg-orange-500 text-white font-heading uppercase tracking-wider text-sm text-center transition-all shadow-lg flex items-center justify-center gap-2"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
-              Abrir no Google Maps
-            </a>
-            <a
-              href="https://waze.com/ul?q=Mercado%20Municipal%20de%20Sao%20Paulo"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="py-3.5 px-4 rounded-xl bg-tigrao-card hover:bg-white/10 border border-white/15 text-tigrao-cream font-heading uppercase tracking-wider text-sm text-center transition-all flex items-center justify-center gap-2"
-            >
-              Ir com Waze
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+        function renderCartModal() {
+            const container = document.getElementById('cart-items-container');
+            const totalEl = document.getElementById('cart-total');
 
-  <!-- Rodapé -->
-  <footer class="bg-tigrao-slate border-t border-white/10 py-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-      <div>
-        <span class="font-display text-xl text-tigrao-orange">TIGRÃO LANCHONETE</span>
-        <p class="text-xs text-tigrao-muted mt-1">
-          Mercado Municipal de São Paulo • Cruzamento das Entradas 11 × 9 (próx. à Entrada 8)
-        </p>
-      </div>
-      <div class="text-xs text-tigrao-muted">
-        <span class="text-tigrao-amber font-semibold">Nossa Mortadela é Ceratti</span> • Todos os valores em Reais (R$)
-      </div>
-    </div>
-  </footer>
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 space-y-2">
+                        <p class="text-4xl">🥟</p>
+                        <p class="font-display text-lg text-creamText">Sua comanda está vazia</p>
+                        <p class="text-xs text-creamMuted">Adicione pastéis, sanduíches, porções ou bebidas do cardápio.</p>
+                    </div>
+                `;
+                totalEl.textContent = formatBRL(0);
+                return;
+            }
 
-  <!-- Gaveta Lateral da Minha Comanda (Simulador de Pedido) -->
-  <div id="comanda-drawer" class="fixed inset-0 z-50 hidden">
-    <div onclick="toggleComanda()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
-    <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-tigrao-chalk border-l border-amber-500/30 shadow-2xl flex flex-col">
-      <div class="p-5 border-b border-white/10 flex items-center justify-between">
-        <div>
-          <span class="text-[11px] font-heading uppercase tracking-widest text-tigrao-orange">Simulador de Balcão</span>
-          <h3 class="font-heading text-xl uppercase text-white">Minha Comanda</h3>
-        </div>
-        <button onclick="toggleComanda()" class="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-tigrao-cream cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
-      </div>
+            let total = 0;
+            container.innerHTML = cart.map((item, idx) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                return `
+                    <div class="flex items-center justify-between gap-3 bg-slateDark/80 p-3.5 rounded-2xl border border-white/10">
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-creamText truncate">${item.name}</p>
+                            <p class="text-[11px] text-creamMuted">${item.category} • ${formatBRL(item.price)} un.</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="updateQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-slateBoard hover:bg-terracotta text-white font-bold text-sm flex items-center justify-center">-</button>
+                            <span class="text-sm font-extrabold text-tigerGold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-slateBoard hover:bg-tigerOrange text-white font-bold text-sm flex items-center justify-center">+</button>
+                            <span class="text-sm font-bold text-creamText ml-1 w-20 text-right">${formatBRL(subtotal)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
 
-      <div id="comanda-items" class="flex-1 overflow-y-auto p-5 space-y-3">
-        <!-- Itens adicionados via JS -->
-      </div>
+            totalEl.textContent = formatBRL(total);
+        }
 
-      <div class="p-5 border-t border-white/10 bg-tigrao-slate space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="font-heading uppercase text-tigrao-muted">Total Estimado</span>
-          <span id="comanda-total" class="font-heading text-2xl font-bold text-tigrao-gold">R$ 0,00</span>
-        </div>
-        <div class="flex gap-2">
-          <button onclick="limparComanda()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-tigrao-muted font-heading uppercase text-xs tracking-wider cursor-pointer">
-            Limpar
-          </button>
-          <button onclick="toggleComanda()" class="flex-1 py-3 rounded-xl bg-tigrao-orange hover:bg-orange-500 text-white font-heading uppercase text-sm tracking-wider cursor-pointer">
-            Continuar Escolhendo
-          </button>
-        </div>
-      </div>
-    </aside>
-  </div>
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
 
-  <script>
-    // Dados completos extraídos fielmente das fotos do cardápio
-    const MENU_DATA = [
-      {
-        id: 'pasteis',
-        title: 'Pastéis',
-        subtitle: 'Fried Pastry • Crocantes e sequinhos na hora',
-        badge: 'Clássicos do Mercadão',
-        items: [
-          { name: 'Bacalhau', en: 'Codfish (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 50.00 },
-          { name: 'Calabresa', en: 'Sausage (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 40.00 },
-          { name: 'Camarão', en: 'Shrimp (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 60.00 },
-          { name: 'Carne Seca', en: 'Dried meat (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 50.00 },
-          { name: 'Atum', en: 'Tuna (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 40.00 },
-          { name: 'Pizza', en: 'Pizza', desc: 'Com queijo mussarela, tomate e orégano', price: 35.00 },
-          { name: 'Frango', en: 'Chicken (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 40.00 },
-          { name: 'Palmito', en: 'Palm heart (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 45.00 },
-          { name: 'Carne', en: 'Ground beef (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 45.00 },
-          { name: 'Bauru', en: '"Bauru" ham, cheese, tomato and oregano', desc: 'Com queijo mussarela, presunto, tomate e orégano', price: 40.00 },
-          { name: 'Queijo', en: 'Cheese', desc: 'Com queijo mussarela derretido', price: 35.00 },
-          { name: 'Mortadela Ceratti', en: 'Ceratti mortadella (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 45.00 },
-          { name: 'Dois Queijos', en: 'Two-cheese mix (mozzarella and catupiry)', desc: 'Com queijo mussarela e catupiry', price: 45.00 },
-          { name: 'Pernil Desfiado', en: 'Shredded pork (with cheese or catupiry)', desc: 'Com queijo ou catupiry', price: 50.00 },
-          { name: 'Light', en: 'Light (with buffalo mozzarella, arugula, sun-dried tomatoes, and Ceratti smoked chicken breast)', desc: 'Com mussarela de búfala, rúcula, tomate seco e peito de frango defumado Ceratti', price: 55.00 },
-          { name: 'Vegetariano', en: 'Vegetarian (buffalo mozzarella, arugula, sun-dried tomatoes, and hearts of palm)', desc: 'Mussarela de búfala, rúcula, tomate seco e palmito', price: 55.00 }
-        ]
-      },
-      {
-        id: 'sanduiches',
-        title: 'Sanduíches',
-        subtitle: 'Sandwiches • Nossa Mortadela é Ceratti',
-        badge: 'Especialidade da Casa',
-        items: [
-          { name: 'Tigrão', en: 'Ceratti bologna mortadella sandwich, griddled, with sun-dried tomatoes, mozzarella cheese, and lettuce', desc: 'Sanduíche de mortadela Bologna Ceratti na chapa, com tomate seco, queijo mussarela e alface', price: 60.00 },
-          { name: 'Da Casa', en: 'Gourmet Italian mortadella (Geovanni - Ceratti), buffalo mozzarella, sun-dried tomatoes, arugula, and caramelized red onions', desc: 'Mortadela italiana gourmet Geovanni Ceratti, mussarela de búfala, tomate seco, rúcula e cebola roxa caramelizada', price: 65.00 },
-          { name: 'Mortadela com Dois Queijos', en: 'Ceratti Bologna mortadella sandwich with cheddar and mozzarella cheeses', desc: 'Lanche de mortadela Bologna Ceratti com queijos cheddar e mussarela', price: 60.00 },
-          { name: 'Simples (300g Mortadela)', en: '300g of Ceratti Bologna mortadella, served cold or griddled, with accompaniments of your choice', desc: '300g de mortadela Bologna Ceratti frio ou na chapa com acompanhamentos de sua escolha', price: 50.00 },
-          { name: 'Pernil', en: 'Pork loin sandwich marinated in white wine and finished on the griddle with its own marinade sauce, served with mozzarella cheese and vinaigrette', desc: 'Lanche de pernil suíno marinado no vinho branco e finalizado na chapa com o molho da marinada, queijo mussarela e vinagrete', price: 55.00 },
-          { name: 'Carne Seca', en: 'Shredded dried beef finished on the griddle with mozzarella cheese and sun-dried tomatoes, served on French bread', desc: 'Carne seca desfiada e finalizada na chapa com queijo mussarela e tomate seco no pão francês', price: 55.00 },
-          { name: 'Filé de Frango Grelhado', en: 'Grilled chicken fillet with cheese on French bread', desc: 'Filé de frango grelhado com queijo no pão francês', price: 40.00 },
-          { name: 'Misto Quente', en: 'Ham and cheese heated on the griddle', desc: 'Presunto e queijo aquecidos na chapa', price: 30.00 },
-          { name: 'Bauru (Sanduíche)', en: 'Ham, mozzarella cheese, tomato, and oregano on French bread', desc: 'Presunto, queijo mussarela, tomate e orégano no pão francês', price: 35.00 },
-          { name: 'Queijo Quente', en: 'Mozzarella cheese heated on the griddle with French bread', desc: 'Queijo mussarela aquecido na chapa com pão francês', price: 30.00 },
-          { name: 'X Burguer', en: 'Two 90g beef patties, mozzarella cheese, and French bread', desc: '2 hambúrgueres de 90g, queijo mussarela e pão francês', price: 35.00 },
-          { name: 'X Salada', en: 'Two 90g beef patties, mozzarella cheese, lettuce, tomato, and French bread', desc: '2 hambúrgueres de 90g, queijo mussarela, alface, tomate e pão francês', price: 40.00 },
-          { name: 'X Tudo', en: 'Two 90g beef patties, ham, mozzarella cheese, egg, bacon, lettuce, and tomato on French bread', desc: '2 hambúrgueres de 90g, presunto, queijo mussarela, ovo, bacon, alface e tomate no pão francês', price: 60.00 },
-          { name: 'X Calabresa', en: 'Ceratti smoked calabresa sausage with mozzarella cheese on French bread', desc: 'Calabresa defumada Ceratti, com queijo mussarela no pão francês', price: 45.00 },
-          { name: 'Lanche de Picanha', en: 'Picanha sandwich (with vinaigrette salsa and mozzarella cheese on French bread)', desc: 'Com vinagrete e queijo mussarela no pão francês', price: 60.00 },
-          { name: 'Lanche de Bacalhau', en: 'Codfish sandwich (with vinaigrette salsa and mozzarella cheese on French bread)', desc: 'Com vinagrete e queijo mussarela no pão francês', price: 60.00 }
-        ],
-        addons: [
-          { name: 'Tomate Seco', price: 10.00 },
-          { name: 'Queijo Mussarela', price: 8.00 },
-          { name: 'Queijo Cheddar', price: 10.00 },
-          { name: 'Mussarela de Búfala', price: 10.00 },
-          { name: 'Alface', price: 5.00 },
-          { name: 'Tomate Fresco', price: 5.00 },
-          { name: 'Rúcula', price: 5.00 },
-          { name: 'Cebola Roxa Caramelizada', price: 5.00 },
-          { name: 'Cebola Roxa', price: 5.00 },
-          { name: 'Vinagrete', price: 5.00 }
-        ]
-      },
-      {
-        id: 'porcoes',
-        title: 'Porções & Saladas',
-        subtitle: 'Portions & Salads • Para dividir na mesa',
-        badge: 'No Rechaud',
-        items: [
-          { name: 'Batata Frita Simples', en: 'Simple french fries', desc: 'Porção crocante de batata palito frita', price: 35.00 },
-          { name: 'Batata Frita Completa', en: 'Portion of French fries topped with cheddar cheese and bacon', desc: 'Porção de batata palito frita e coberta com queijo cheddar e bacon', price: 50.00 },
-          { name: 'Bolinhos de Bacalhau (10 un)', en: '10 un fried Codfish dumpling', desc: '10 unidades sequinhas e crocantes', price: 70.00 },
-          { name: 'Bolinhos Dona Diva (6 un)', en: '6 units of Ceratti Bologna mortadella fritters with cheese and leeks, served with sweet chili pepper jam', desc: '6 unidades de bolinhos de mortadela Ceratti Bologna ralada com queijo e alho-poró, acompanhados de geleia de pimenta agridoce', price: 40.00 },
-          { name: 'Torresmo', en: 'Two generous slices of crispy rolled pork crackling, served with olives and biquinho peppers', desc: 'Duas fatias generosas de torresmo de rolo fritos e sequinhos com azeitona e pimenta biquinho', price: 70.00 },
-          { name: 'Calabresa Acebolada', en: 'Portion of sliced Ceratti calabresa sausage, grilled with sliced onions, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', desc: 'Calabresa Ceratti fatiada na chapa com cebolas, pimenta biquinho, azeitonas, batata frita, pãozinho fatiado, farofa e vinagrete', price: 65.00 },
-          { name: 'Contrafilé no Rechaud', en: 'Portion of strip-cut sirloin, grilled on the griddle with sliced onions, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', desc: 'Contrafilé em tiras na chapa com cebolas, pimenta biquinho, azeitonas, batata frita, pãozinho fatiado, farofa e vinagrete', price: 120.00 },
-          { name: 'Picanha no Rechaud', en: 'Portion of strip-cut picanha, grilled on the griddle with sliced onions, toasted garlic, biquinho peppers, and olives, served with French fries, sliced bread, farofa, and vinaigrette', desc: 'Picanha em tiras na chapa com cebolas, alho torrado, pimenta biquinho, azeitonas, batata frita, pãozinho fatiado, farofa e vinagrete', price: 130.00 },
-          { name: 'Bolinhos de Carne Seca (6 un)', en: '6 pumpkin fritters filled with shredded beef and mozzarella, served with vinaigrette', desc: '6 unidades de bolinhos de massa de abóbora com recheio de carne seca desfiada e queijo mussarela, acompanha molho vinagrete', price: 60.00 },
-          { name: 'Salada Tigrão', en: 'Salad made with arugula, lettuce, tomato, onion, and hearts of palm', desc: 'Salada composta de rúcula, alface, tomate, cebola e palmito', price: 35.00 },
-          { name: 'Salada Simples', en: 'Salad made with leaf lettuce, tomato, and onion', desc: 'Salada composta por alface crespa, tomate e cebola', price: 25.00 }
-        ]
-      },
-      {
-        id: 'matinais',
-        title: 'Matinais (Até às 12h)',
-        subtitle: 'Breakfast • Servido até 12h00',
-        badge: 'Manhã no Mercadão',
-        items: [
-          { name: 'Café', en: 'Coffee', desc: 'Café coado fresco', price: 6.00 },
-          { name: 'Pingado', en: 'Coffee with milk', desc: 'Café com leite quente', price: 8.00 },
-          { name: 'Café Expresso', en: 'Espresso', desc: 'Expresso curto ou longo', price: 10.00 },
-          { name: 'Café Expresso Duplo', en: 'Double espresso', desc: 'Dose dupla de café expresso', price: 14.00 },
-          { name: 'Cappuccino', en: 'Cappuccino', desc: 'Cremoso com toque de cacau/canela', price: 20.00 },
-          { name: 'Achocolatado Quente', en: 'Hot chocolate', desc: 'Leite quente com achocolatado', price: 10.00 },
-          { name: 'Chás Quentes', en: 'Hot teas (chamomile, anise, or mint)', desc: 'Camomila, erva-doce ou hortelã', price: 10.00 },
-          { name: 'Achocolatado Gelado', en: 'Cold chocolate', desc: 'Refrescante e cremoso', price: 16.00 },
-          { name: 'Pão c/ Manteiga na Chapa', en: 'Griddled bread with butter', desc: 'Pão francês crocante na chapa', price: 10.00 },
-          { name: 'Pão na Chapa Saída Requeijão', en: 'Griddled bread with requeijão spread', desc: 'Pão na chapa com requeijão na saída', price: 12.00 },
-          { name: 'Pão c/ Requeijão na Chapa', en: 'Griddled bread with requeijão', desc: 'Requeijão dourado diretamente na chapa', price: 12.00 },
-          { name: 'Pão com Catupiry na Chapa (Casquinha)', en: 'Griddled bread with Catupiry', desc: 'Casquinha crocante de Catupiry na chapa', price: 15.00 },
-          { name: 'Pão com Ovos e Queijo', en: 'Bread with eggs and cheese', desc: 'Pão francês com ovos e queijo derretido', price: 20.00 },
-          { name: 'Ovos Mexidos no Prato', en: 'Scrambled eggs', desc: 'Porção de ovos mexidos cremosos', price: 20.00 },
-          { name: 'Coxinha de Frango', en: 'Chicken croquette (coxinha)', desc: 'Massa dourada e recheio temperado', price: 12.00 },
-          { name: 'Coxinha de Frango c/ Catupiry', en: 'Chicken croquette (coxinha) with Catupiry', desc: 'Com legítimo Catupiry', price: 12.00 },
-          { name: 'Bolinho de Bacalhau (Unidade)', en: 'Codfish fritter', desc: 'Unidade individual', price: 17.00 },
-          { name: 'Bolinho de Mortadela c/ Queijo', en: 'Mortadella and cheese fritter', desc: 'Bolinho recheado com mortadela e queijo', price: 12.00 },
-          { name: 'Bolinho de Abóbora c/ Carne Seca e Queijo', en: 'Pumpkin fritter stuffed with shredded dried beef and cheese', desc: 'Massa de abóbora com carne seca desfiada e queijo', price: 17.00 }
-        ]
-      },
-      {
-        id: 'sucos',
-        title: 'Sucos 400ml & Caldo de Cana',
-        subtitle: '400 ml Juice & Sugar Cane Juice • Feitos na hora',
-        badge: 'Naturais & Refrescantes',
-        items: [
-          { name: 'Suco de Acerola (400ml)', en: 'Acerola juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Abacaxi (400ml)', en: 'Pineapple juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Abacaxi com Hortelã (400ml)', en: 'Pineapple with mint juice', desc: 'Natural 400ml', price: 18.00 },
-          { name: 'Suco de Amora (400ml)', en: 'Blackberry juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Açaí (400ml)', en: 'Açaí juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Cajá (400ml)', en: 'Cajá juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Caju (400ml)', en: 'Cashew fruit juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Cupuaçu (400ml)', en: 'Cupuaçu juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Frutas Vermelhas (400ml)', en: 'Red berries juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Graviola (400ml)', en: 'Soursop juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Laranja (400ml)', en: 'Orange juice', desc: 'Natural espremido na hora 400ml', price: 18.00 },
-          { name: 'Suco de Limão (400ml)', en: 'Lime juice', desc: 'Natural 400ml', price: 18.00 },
-          { name: 'Suco de Morango (400ml)', en: 'Strawberry juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco de Maracujá (400ml)', en: 'Passion fruit juice', desc: 'Natural 400ml (com leite +R$ 2,00)', price: 18.00 },
-          { name: 'Suco Mercadão (400ml)', en: 'Orange juice blended with red berries', desc: 'Suco de laranja batido com frutas vermelhas', price: 22.00 },
-          { name: 'Jarra de Suco — Um Sabor', en: 'Pitcher — One flavor', desc: 'Ideal para compartilhar na mesa', price: 50.00 },
-          { name: 'Jarra de Suco — Dois Sabores ou Maracujá', en: 'Pitcher — Two flavors or passion fruit', desc: 'Combinação de 2 sabores ou maracujá', price: 60.00 },
-          { name: 'Caldo de Cana — Copo 400ml', en: 'Sugar cane juice — 400 ml cup', desc: 'Moído na hora, bem gelado', price: 12.00 },
-          { name: 'Caldo de Cana — Garrafa 500ml', en: 'Sugar cane juice — 500 ml bottle', desc: 'Garrafa para viagem ou mesa', price: 16.00 },
-          { name: 'Caldo de Cana — Jarra 1,2 Litros', en: 'Sugar cane juice — 1.2 L jug', desc: 'Jarra grande para a família', price: 32.00 }
-        ]
-      },
-      {
-        id: 'bebidas',
-        title: 'Chás Gelados, Bebidas & Cervejas',
-        subtitle: 'Iced Tea, Beverages & Beers • Sempre trincando',
-        badge: 'Geladas',
-        items: [
-          { name: 'Chá Gelado Capim Santo', en: 'Lemongrass tea with pineapple, ginger, ice, and sweetened with honey', desc: 'Chá de capim santo com abacaxi, gengibre, gelo e adoçado com mel', price: 25.00 },
-          { name: 'Chá Gelado Da Casa', en: 'Mate tea with umburana seeds and Tahitian lime, sweetened with natural rapadura syrup', desc: 'Chá mate com semente de umburana, limão tahiti, adoçado com xarope natural de rapadura', price: 25.00 },
-          { name: 'Chá Gelado Hortelã', en: 'Mint tea with orange juice, sweetened with natural acerola syrup', desc: 'Chá de hortelã com suco de laranja, adoçado com xarope natural de acerola', price: 25.00 },
-          { name: 'Chá Gelado Tigrão', en: 'Hibiscus tea with natural mango pulp, Tahitian lime juice, and sugar syrup', desc: 'Chá de hibisco com polpa natural de manga, sumo de limão tahiti e xarope de açúcar', price: 25.00 },
-          { name: 'Água Mineral 500ml', en: 'Mineral water 500ml', desc: 'Sem gás', price: 7.00 },
-          { name: 'Água Mineral c/ Gás 500ml', en: 'Sparkling mineral water 500ml', desc: 'Com gás', price: 7.00 },
-          { name: 'H2OH! 500ml', en: 'H2OH! 500ml', desc: 'Levemente gaseificada', price: 10.00 },
-          { name: 'Refrigerante Lata 350ml', en: 'Soft drink 350ml', desc: 'Diversos sabores', price: 8.00 },
-          { name: 'Corona 600ml', en: 'Corona beer 600ml', desc: 'Garrafa 600ml gelada', price: 23.00 },
-          { name: 'Heineken 600ml', en: 'Heineken beer 600ml', desc: 'Garrafa 600ml gelada', price: 22.00 },
-          { name: 'Original 600ml', en: 'Original beer 600ml', desc: 'Garrafa 600ml gelada', price: 20.00 },
-          { name: 'Spaten 600ml', en: 'Spaten beer 600ml', desc: 'Garrafa 600ml gelada', price: 20.00 },
-          { name: 'Amstel 600ml', en: 'Amstel beer 600ml', desc: 'Garrafa 600ml gelada', price: 20.00 },
-          { name: 'Cerveja (Long Neck)', en: 'Beer (Long Neck)', desc: 'Unidade gelada', price: 15.00 },
-          { name: 'Chopp Brahma', en: 'Brahma Draft Beer', desc: 'Tirado na hora com colarinho cremoso', price: 15.00 }
-        ]
-      }
-    ];
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
 
-    let activeCategory = 'todos';
-    let searchQuery = '';
-    let comanda = [];
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2400);
+        }
 
-    function formatBRL(value) {
-      return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-    }
-
-    function renderCategoryTabs() {
-      const tabsContainer = document.getElementById('category-tabs');
-      const allTab = `
-        <button
-          onclick="setCategory('todos')"
-          class="px-4 py-2 rounded-full font-heading uppercase text-xs sm:text-sm tracking-wider whitespace-nowrap transition-all cursor-pointer ${
-            activeCategory === 'todos'
-              ? 'bg-tigrao-orange text-white shadow-md'
-              : 'bg-tigrao-chalk text-tigrao-muted hover:text-tigrao-cream border border-white/10'
-          }"
-        >
-          Todos os Itens
-        </button>
-      `;
-
-      const categoryButtons = MENU_DATA.map(cat => `
-        <button
-          onclick="setCategory('${cat.id}')"
-          class="px-4 py-2 rounded-full font-heading uppercase text-xs sm:text-sm tracking-wider whitespace-nowrap transition-all cursor-pointer ${
-            activeCategory === cat.id
-              ? 'bg-tigrao-orange text-white shadow-md'
-              : 'bg-tigrao-chalk text-tigrao-muted hover:text-tigrao-cream border border-white/10'
-          }"
-        >
-          ${cat.title}
-        </button>
-      `).join('');
-
-      tabsContainer.innerHTML = allTab + categoryButtons;
-    }
-
-    function setCategory(catId) {
-      activeCategory = catId;
-      renderCategoryTabs();
-      renderMenu();
-    }
-
-    function renderMenu() {
-      const container = document.getElementById('menu-container');
-      const q = searchQuery.trim().toLowerCase();
-
-      const filteredCategories = MENU_DATA
-        .filter(cat => activeCategory === 'todos' || cat.id === activeCategory)
-        .map(cat => {
-          const items = cat.items.filter(item =>
-            !q ||
-            item.name.toLowerCase().includes(q) ||
-            item.desc.toLowerCase().includes(q) ||
-            item.en.toLowerCase().includes(q)
-          );
-          return { ...cat, items };
-        })
-        .filter(cat => cat.items.length > 0);
-
-      if (filteredCategories.length === 0) {
-        container.innerHTML = `
-          <div class="chalkboard-panel rounded-2xl p-10 text-center">
-            <p class="font-heading text-xl uppercase text-tigrao-amber mb-2">Nenhum item encontrado</p>
-            <p class="text-sm text-tigrao-muted">Tente buscar por outro ingrediente como "mortadela", "bacalhau", "suco" ou "pastel".</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = filteredCategories.map(cat => `
-        <div class="chalkboard-panel rounded-2xl p-5 sm:p-8">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4 mb-6">
-            <div>
-              <h3 class="font-display text-2xl sm:text-3xl text-tigrao-cream tracking-wide uppercase">${cat.title}</h3>
-              <p class="text-xs sm:text-sm text-tigrao-muted mt-0.5">${cat.subtitle}</p>
-            </div>
-            <span class="px-3 py-1 rounded-full bg-tigrao-terracotta/30 border border-tigrao-terracotta/60 text-amber-200 font-heading text-xs uppercase tracking-wider">
-              ${cat.badge}
-            </span>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-x-8 gap-y-4">
-            ${cat.items.map(item => `
-              <div class="group p-3.5 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.06] hover:border-amber-500/30 transition-all flex items-start justify-between gap-4">
-                <div class="min-w-0">
-                  <h4 class="font-heading text-base sm:text-lg uppercase text-tigrao-cream group-hover:text-tigrao-amber transition-colors leading-snug">
-                    ${item.name}
-                  </h4>
-                  <p class="text-xs text-tigrao-muted mt-1 leading-relaxed">${item.desc}</p>
-                  <p class="text-[11px] italic text-tigrao-muted/70 mt-0.5">${item.en}</p>
-                </div>
-                <div class="flex flex-col items-end shrink-0 gap-2">
-                  <span class="font-heading text-base sm:text-lg font-bold text-tigrao-gold">${formatBRL(item.price)}</span>
-                  <button
-                    onclick='addToComanda(${JSON.stringify(item.name)}, ${item.price})'
-                    class="px-2.5 py-1 rounded-lg bg-tigrao-orange/20 hover:bg-tigrao-orange text-tigrao-orange hover:text-white border border-tigrao-orange/40 font-heading text-[11px] uppercase tracking-wider transition-all cursor-pointer"
-                  >
-                    + Comanda
-                  </button>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-
-          ${cat.addons ? `
-            <div class="mt-8 pt-6 border-t border-dashed border-white/15">
-              <h4 class="font-heading text-base uppercase tracking-wider text-tigrao-amber mb-3">
-                Acrescente Ingredientes ao seu Lanche
-              </h4>
-              <div class="flex flex-wrap gap-2">
-                ${cat.addons.map(addon => `
-                  <button
-                    onclick='addToComanda("Adicional: " + ${JSON.stringify(addon.name)}, ${addon.price})'
-                    class="px-3 py-1.5 rounded-lg bg-tigrao-slate hover:bg-tigrao-card border border-white/10 hover:border-tigrao-amber/50 text-xs flex items-center gap-2 transition-all cursor-pointer"
-                  >
-                    <span class="text-tigrao-cream font-medium">${addon.name}</span>
-                    <span class="text-tigrao-gold font-heading font-bold">+ ${formatBRL(addon.price)}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-          ` : ''}
-        </div>
-      `).join('');
-    }
-
-    function addToComanda(name, price) {
-      const existing = comanda.find(i => i.name === name);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        comanda.push({ name, price, qty: 1 });
-      }
-      updateComandaUI();
-    }
-
-    function changeQty(index, delta) {
-      comanda[index].qty += delta;
-      if (comanda[index].qty <= 0) {
-        comanda.splice(index, 1);
-      }
-      updateComandaUI();
-    }
-
-    function limparComanda() {
-      comanda = [];
-      updateComandaUI();
-    }
-
-    function updateComandaUI() {
-      const countEl = document.getElementById('comanda-count');
-      const itemsEl = document.getElementById('comanda-items');
-      const totalEl = document.getElementById('comanda-total');
-
-      const totalQty = comanda.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = comanda.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      countEl.textContent = totalQty;
-      totalEl.textContent = formatBRL(totalPrice);
-
-      if (comanda.length === 0) {
-        itemsEl.innerHTML = `
-          <div class="h-full flex flex-col items-center justify-center text-center py-12 px-4">
-            <p class="font-heading text-lg uppercase text-tigrao-muted">Sua comanda está vazia</p>
-            <p class="text-xs text-tigrao-muted/70 mt-1">Clique em "+ Comanda" nos itens do cardápio para somar seu pedido.</p>
-          </div>
-        `;
-        return;
-      }
-
-      itemsEl.innerHTML = comanda.map((item, idx) => `
-        <div class="p-3.5 rounded-xl bg-tigrao-slate border border-white/10 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="font-heading text-sm uppercase text-tigrao-cream truncate">${item.name}</p>
-            <p class="text-xs text-tigrao-gold font-semibold">${formatBRL(item.price * item.qty)}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button onclick="changeQty(${idx}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">-</button>
-            <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
-            <button onclick="changeQty(${idx}, 1)" class="w-7 h-7 rounded-lg bg-tigrao-orange text-white font-bold cursor-pointer">+</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function toggleComanda() {
-      const drawer = document.getElementById('comanda-drawer');
-      drawer.classList.toggle('hidden');
-    }
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderMenu();
-    });
-
-    // Inicialização
-    renderCategoryTabs();
-    renderMenu();
-    updateComandaUI();
-  </script>
+        renderMenu();
+        updateCartBadge();
+    </script>
 </body>
 </html>
